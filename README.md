@@ -14,6 +14,7 @@ Privacy-first, single-file HTML utilities (`Content-Security-Policy: connect-src
 | Japan (JP) | **クリエイター8販路 手取り計算＆会計3社CSV 定点ウォッチDB** | [Try Demo](https://mscsupport2026-lab.github.io/fee-watch/) | [BOOTH Pro（¥980）](https://mg-ventures.booth.pm/items/9337785) |
 | Global (EN) | **DiffLocal Pro — Offline Word (.docx) & PDF Diff** | [Try Demo](https://mscsupport2026-lab.github.io/difflocal-demo/) | [Get Pro on Gumroad ($39)](https://mscassist.gumroad.com/l/difflocal-pro) |
 | Global (EN) | **CreatorCSV Local Pro — Multi-Platform Sales CSV** | [Try Demo](https://mscsupport2026-lab.github.io/creator-csv-demo/) | [Get Pro on Gumroad ($29)](https://mscassist.gumroad.com/l/ubtuhq) |
+| Global (EN) | **Global Creator & MoR Fee Watch DB — Lemon Squeezy Sunset Edition** | [Try Demo](https://mscsupport2026-lab.github.io/fee-watch-en/) | [Get Pro on Gumroad ($19)](https://mscassist.gumroad.com/l/global-fee-watch-pro) |
 
 ## Official Channels
 - **BOOTH (JP):** https://mg-ventures.booth.pm/
