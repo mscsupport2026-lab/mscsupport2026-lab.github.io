@@ -11,6 +11,7 @@ Privacy-first, single-file HTML utilities (`Content-Security-Policy: connect-src
 | Japan (JP) | **クリ帳CSV ローカル v1.1** | [Try Demo](https://mscsupport2026-lab.github.io/kuricho-csv-demo/) | [BOOTH Pro（¥3,480）](https://mg-ventures.booth.pm/items/9233977) |
 | Japan (JP) | **明細ローカルCSV** | [Try Demo](https://mscsupport2026-lab.github.io/meisai-csv-demo/) | [BOOTH Pro（¥3,980）](https://mg-ventures.booth.pm/items/9258040) |
 | Japan (JP) | **差分ローカル** | [Try Demo](https://mscsupport2026-lab.github.io/sabun-local-demo/) | [BOOTH Pro（¥3,980）](https://mg-ventures.booth.pm/items/9258937) |
+| Japan (JP) | **クリエイター8販路 手取り計算＆会計3社CSV 定点ウォッチDB** | [Try Demo](https://mscsupport2026-lab.github.io/fee-watch/) | [BOOTH Pro（¥980）](https://mg-ventures.booth.pm/items/9337785) |
 | Global (EN) | **DiffLocal Pro — Offline Word (.docx) & PDF Diff** | [Try Demo](https://mscsupport2026-lab.github.io/difflocal-demo/) | [Get Pro on Gumroad ($39)](https://mscassist.gumroad.com/l/difflocal-pro) |
 | Global (EN) | **CreatorCSV Local Pro — Multi-Platform Sales CSV** | [Try Demo](https://mscsupport2026-lab.github.io/creator-csv-demo/) | [Get Pro on Gumroad ($29)](https://mscassist.gumroad.com/l/ubtuhq) |
 
