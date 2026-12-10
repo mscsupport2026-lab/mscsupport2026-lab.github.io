@@ -188,9 +188,12 @@
       trust2Desc: "必要なときだけ手元の単一HTMLファイルを開いて永続利用。アカウント登録もAPI連携も不要です。",
       trust3Title: "無料1クリック体験デモ",
       trust3Desc: "購入前にそのままブラウザ上でサンプルデータまたはお手元のファイルを使って動作検証できます。",
-      filterAll: "すべて表示（5ツール）",
-      filterAccounting: "確定申告・経理CSV（3）",
-      filterLegal: "契約書・文書比較（2）",
+      filterAllPrefix: "すべて表示（",
+      filterAllSuffix: "ツール）",
+      filterAccountingPrefix: "確定申告・経理CSV（",
+      filterAccountingSuffix: "）",
+      filterLegalPrefix: "契約書・文書比較（",
+      filterLegalSuffix: "）",
       secJpTitle: "日本語版ローカルツール（確定申告・契約書実務）",
       secGlobalTitle: "Global English Editions（USD / QuickBooks・Xero・Contracts）",
       btnDemo: "1クリック無料デモを開く →",
@@ -212,9 +215,12 @@
       trust2Desc: "No recurring SaaS subscriptions, no accounts, and no broken API keys. Just one portable local .html file.",
       trust3Title: "Try Free in 1 Click",
       trust3Desc: "Run live browser-local demos with sample contracts & sales CSVs—or test your own files before buying.",
-      filterAll: "All Tools (5)",
-      filterAccounting: "Accounting & Sales CSV (3)",
-      filterLegal: "Contract & PDF Diff (2)",
+      filterAllPrefix: "All Tools (",
+      filterAllSuffix: ")",
+      filterAccountingPrefix: "Accounting & Sales CSV (",
+      filterAccountingSuffix: ")",
+      filterLegalPrefix: "Contract & PDF Diff (",
+      filterLegalSuffix: ")",
       secJpTitle: "Japanese Editions (freee / MoneyForward / Yayoi / JP Contracts)",
       secGlobalTitle: "Global English Editions (USD / QuickBooks / Xero / Contracts)",
       btnDemo: "Open Free 1-Click Demo →",
@@ -296,9 +302,12 @@
     document.getElementById("trust2Desc").textContent = t.trust2Desc;
     document.getElementById("trust3Title").textContent = t.trust3Title;
     document.getElementById("trust3Desc").textContent = t.trust3Desc;
-    document.getElementById("btnFilterAll").textContent = t.filterAll;
-    document.getElementById("btnFilterAcc").textContent = t.filterAccounting;
-    document.getElementById("btnFilterLeg").textContent = t.filterLegal;
+    const totalCount = CATALOG.products.length;
+    const accCount = CATALOG.products.filter((p) => p.category === "accounting").length;
+    const legCount = CATALOG.products.filter((p) => p.category === "legal").length;
+    document.getElementById("btnFilterAll").textContent = t.filterAllPrefix + totalCount + t.filterAllSuffix;
+    document.getElementById("btnFilterAcc").textContent = t.filterAccountingPrefix + accCount + t.filterAccountingSuffix;
+    document.getElementById("btnFilterLeg").textContent = t.filterLegalPrefix + legCount + t.filterLegalSuffix;
     document.getElementById("channelsTitle").textContent = t.channelsTitle;
     document.getElementById("disclaimerText").textContent = t.disclaimer;
 
