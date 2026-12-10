@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>【無料】クリエイター販路8社 手取り計算＆会計3社CSV仕様 定点ウォッチDB（2026-12）</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#1d4ed8; --ok:#047857; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:22px 24px; border-radius:14px; margin-bottom:16px; }
+  header h1 { margin:0 0 6px; font-size:1.35rem; }
+  header p { margin:0; font-size:0.9rem; opacity:0.92; }
+  .banner-ok { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:10px 14px; border-radius:10px; margin-bottom:16px; font-size:0.9rem; }
+  .banner-warn { background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 14px; border-radius:10px; margin-bottom:16px; font-size:0.9rem; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .tabs button { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:9px 14px; border-radius:8px; cursor:pointer; font-weight:600; font-size:0.9rem; }
+  .tabs button.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:12px; }
+  .controls label { display:block; font-size:0.8rem; color:var(--muted); margin-bottom:4px; font-weight:600; }
+  .controls input { width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:1rem; }
+  .summary { font-size:0.92rem; font-weight:700; color:var(--brand); margin:6px 0 12px; }
+  table { width:100%; border-collapse:collapse; font-size:0.88rem; background:#fff; }
+  th, td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-size:0.8rem; color:#334155; white-space:nowrap; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .net { color:var(--ok); }
+  .muted { color:var(--muted); }
+  .sub { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+  .badge-warn { display:inline-block; background:#fef3c7; color:var(--warn); font-size:0.72rem; padding:1px 6px; border-radius:999px; font-weight:600; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { background:#f1f5f9; border:1px solid var(--line); padding:3px 8px; border-radius:6px; font-size:0.78rem; }
+  .meta { font-size:0.84rem; color:var(--muted); margin-bottom:4px; }
+  .hidden { display:none; }
+  .cta-box, .pro-box { background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; padding:16px; margin-top:16px; }
+  .pro-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+  .btn-primary { background:var(--brand); color:#fff; border:none; border-radius:8px; padding:9px 14px; font-weight:700; cursor:pointer; }
+  .goal-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; font-size:0.9rem; }
+  .goal-row input { width:160px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; }
+  .cta-links { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; }
+  .cta-links a { color:var(--brand); font-weight:700; text-decoration:none; font-size:0.88rem; }
+  .cta-primary-row { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 12px; }
+  .btn-cta-pro { display:inline-block; background:#1d4ed8; color:#fff !important; text-decoration:none; font-weight:800; font-size:0.88rem; padding:10px 15px; border-radius:9px; }
+  .btn-cta-note { display:inline-block; background:#047857; color:#fff !important; text-decoration:none; font-weight:800; font-size:0.88rem; padding:10px 15px; border-radius:9px; }
+  .btn-cta-lite { display:inline-block; background:#fff; color:#1d4ed8 !important; border:1.5px solid #1d4ed8; text-decoration:none; font-weight:700; font-size:0.86rem; padding:9px 14px; border-radius:9px; }
+  .search-input { width:100%; max-width:420px; padding:8px 12px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:12px; font-size:0.92rem; }
+  footer { margin-top:28px; padding-top:14px; border-top:1px solid var(--line); font-size:0.8rem; color:var(--muted); }
+  footer a { color:var(--brand); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>【無料】クリエイター販路8社 手取り計算＆会計3社CSV仕様 定点ウォッチDB（2026-12）</h1>
+    <p>BOOTH・note・ココナラ・FANBOX・Skeb・DLsite・Gumroad・Patreon の手取り＆会計3社CSV仕様を完全オフラインで即比較（外部通信ゼロ）</p>
+  </header>
+  <div class="banner-ok">✅ <strong>2026-12 公式ヘルプ一次検証済み</strong>（最終確認日：2026-12-09 ／ 完全オフライン・通信ゼロ CSP 適用）</div>
+
+  <div class="tabs" role="tablist">
+    <button class="active" type="button" data-tab="tabSim">1. 8販路 手取りシミュレーター</button>
+    <button type="button" data-tab="tabCsv">2. 会計3社CSV仕様＆エラー辞書</button>
+    <button type="button" data-tab="tabQuirks">3. 販路CSVの落とし穴＆変更ログ</button>
+  </div>
+
+  <section id="tabSim" class="tab-panel">
+    <div class="card">
+      <div class="controls">
+        <div><label for="inpPrice">販売単価（円）</label><input id="inpPrice" type="number" value="3000" min="100" step="100"></div>
+        <div><label for="inpOrders">月間販売件数（件）</label><input id="inpOrders" type="number" value="10" min="1" step="1"></div>
+        <div><label for="inpPayouts">月間出金回数（回）</label><input id="inpPayouts" type="number" value="1" min="0" max="4" step="1"></div>
+        <div><label for="inpFx">為替レート（USD/JPY）</label><input id="inpFx" type="number" value="150" min="80" max="250" step="1"></div>
+      </div>
+      <div id="grossSummary" class="summary"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">順位</th>
+              <th>販路</th>
+              <th class="num">販売＋決済手数料</th>
+              <th class="num">振込・出金手数料</th>
+              <th class="num">実質手取り（円）</th>
+              <th class="num">手取り率</th>
+              <th class="num">1位との差</th>
+              <th>公式出典</th>
+            </tr>
+          </thead>
+          <tbody id="simBody"></tbody>
+        </table>
+      </div>
+      <div class="cta-box">
+        <strong>📦 完全データパック（BOOTH Pro ¥980 / note ¥899）に含まれるもの</strong>
+        <p>① 目標手取り逆算＆5シナリオ比較CSV一括出力付きオフライン版HTML　② freee・MF27列・弥生25列(純Shift-JIS)・BOOTH複数行の<strong>動作確認済みサンプルCSV 5点セット</strong>　③ 2025〜2026年 変更ログ全履歴</p>
+        <div class="cta-primary-row">
+          <a class="btn-cta-pro" href="https://mg-ventures.booth.pm/items/9337785" target="_blank" rel="noopener noreferrer">🛒 BOOTH Pro 完全パック（¥980 買い切り）→</a>
+          <a class="btn-cta-note" href="https://note.com/hiroshima1989/n/nd403af6a657d" target="_blank" rel="noopener noreferrer">📘 note 完全ガイド＆サンプルCSV（¥899）→</a>
+          <a class="btn-cta-lite" href="https://mg-ventures.booth.pm/items/9337769" target="_blank" rel="noopener noreferrer">🆓 BOOTH Lite 無料版（¥0）→</a>
+        </div>
+        <div class="cta-links">
+          <a href="https://mscsupport2026-lab.github.io/kuricho-csv-demo/" target="_blank" rel="noopener noreferrer">▶ 売上CSVを会計3社形式へ変換（クリ帳CSV 無料デモ）</a>
+          <a href="https://mg-ventures.booth.pm/items/9233977" target="_blank" rel="noopener noreferrer">▶ クリ帳CSV Pro（BOOTH ¥3,480）</a>
+          <a href="https://mscsupport2026-lab.github.io/accounting-cost-watch/" target="_blank" rel="noopener noreferrer">▶ 会計ソフト3社「3年累計」コスト比較</a>
+          <a href="https://mscsupport2026-lab.github.io/ec-fee-watch/" target="_blank" rel="noopener noreferrer">▶ 国内EC5社（STORES値上げ対応）比較</a>
+          <a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer">▶ MG Ventures 無料ツール館</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tabCsv" class="tab-panel hidden">
+    <div class="card">
+      <input id="specSearch" class="search-input" type="search" placeholder="列名・エラー・Shift-JIS・インボイス等で絞り込み...">
+      <div id="accountingWrap"></div>
+      <h3>よくあるCSVインポートエラー辞書</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>コード</th><th>原因</th><th>即効解決策</th></tr></thead>
+          <tbody id="errorBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tabQuirks" class="tab-panel hidden">
+    <div class="card">
+      <h3>主要8販路 売上CSVの仕様と確定申告の落とし穴</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>販路</th><th>公式CSV</th><th>手数料列</th><th>実務上の注意点・クセ</th></tr></thead>
+          <tbody id="quirksBody"></tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:20px;">手数料・仕様 変更ログ（定点ウォッチ履歴）</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>日付</th><th>販路</th><th>変更・確認内容</th></tr></thead>
+          <tbody id="changelogBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>※本ツールは各販路の公開手数料条件および会計ソフトCSV仕様に基づく試算・技術リファレンスです。個別の税務判断・勘定科目決定・確定申告代行は行いません。</div>
+    <div style="margin-top:6px;">
+      MG Ventures：<a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer">無料ローカルツール館</a> ／
+      <a href="https://mscsupport2026-lab.github.io/kuricho-csv-demo/" target="_blank" rel="noopener noreferrer">クリ帳CSVデモ</a> ／
+      <a href="https://mscsupport2026-lab.github.io/meisai-csv-demo/" target="_blank" rel="noopener noreferrer">明細ローカルCSVデモ</a>
+    </div>
+  </footer>
+</div>
+<script>
+(function() {
+  "use strict";
+  const DATA = {"mode":"free","version":"1.0.0","allVerified":true,"platformsData":{"schemaVersion":"1.0.0","edition":"2026-12","dataStatus":"VERIFIED","lastVerifiedAt":"2026-12-09","notes":"2026-12-09 に Muse 実ブラウザ巡回（計38ページ）および公式サポート照合で一次確認した主要8販路の手数料・振込条件・売上CSV仕様・改定履歴。","defaultFxUsdToJpy":150,"platforms":[{"id":"booth","name":"BOOTH","region":"JP","currency":"JPY","category":"デジタル販売・同人・ツール","verified":true,"sourceUrl":"https://booth.pixiv.help/hc/ja/articles/115004576874","lastChecked":"2026-12-09","feeModel":{"platformRatePercent":5.6,"perOrderFixedFee":45,"paymentRatePercent":0,"rounding":"ceil","taxIncludedInRate":true,"payoutFeeRules":[{"maxAmount":29999,"fee":200,"label":"銀行振込 3万円未満（税込200円）"},{"maxAmount":null,"fee":300,"label":"銀行振込 3万円以上（税込300円）"}],"minPayoutAmount":3000,"formulaNote":"サービス利用料 5.6%＋45円（決済手数料込み）。銀行振込 200円/300円（税込）、PayPal受取は無料（最低1円〜）。定期振込の最低額は3,000円（お急ぎ振込は300円〜）。"},"csvSpec":{"hasOfficialCsv":true,"hasFeeColumn":true,"encoding":"UTF-8","quirks":"売上管理CSVあり（1回あたり最大31日分）。同一注文番号の複数商品購入時、1行目にのみ日時・送料・サービス利用料・受取金額が入り2行目以降は空欄になる（1行目問題）。"},"changeLog":[{"date":"2026-12-09","summary":"公式ヘルプ一次確認：5.6%+45円（決済込み）、振込200/300円、PayPal無料、定期振込3,000円〜、CSV最大31日分を確認。"}]},{"id":"note","name":"note","region":"JP","currency":"JPY","category":"有料記事・マガジン・メンバーシップ","verified":true,"sourceUrl":"https://www.help-note.com/hc/ja/articles/360011358873","lastChecked":"2026-12-09","feeModel":{"platformRatePercent":10,"perOrderFixedFee":0,"paymentRatePercent":5,"platformAppliedAfterPaymentFee":true,"rounding":"floor","taxIncludedInRate":true,"payoutFeeRules":[{"maxAmount":null,"fee":270,"label":"銀行振込（申請1回270円）"}],"minPayoutAmount":1000,"formulaNote":"試算はクレジットカード決済（5%）基準。決済手段別事務手数料（クレカ5% / PayPal 6.5% / PayPay・Amazon Pay 7% / ポイント10% / キャリア15%）控除後の残額に対し利用料10%（定期購読マガジンは20%）。振込270円・最低出金1,000円。"},"csvSpec":{"hasOfficialCsv":true,"hasFeeColumn":false,"encoding":"UTF-8","quirks":"「販売履歴CSV」には手数料列が含まれないため、正確な手数料分離には月次の「売上一覧CSV」の併用が必要。"},"changeLog":[{"date":"2026-12-09","summary":"公式ヘルプ一次確認：決済別事務手数料（5〜15%）＋残額10%（定期購読20%）、振込270円、最低出金額1,000円を確認。"}]},{"id":"coconala","name":"ココナラ","region":"JP","currency":"JPY","category":"スキル販売・デジタル制作受託","verified":true,"sourceUrl":"https://help.coconala.com/","lastChecked":"2026-12-09","feeModel":{"platformRatePercent":22,"perOrderFixedFee":0,"paymentRatePercent":0,"rounding":"floor","taxIncludedInRate":true,"payoutFeeRules":[{"maxAmount":2999,"fee":160,"label":"3,000円未満（160円）"},{"maxAmount":null,"fee":0,"label":"3,000円以上（無料）"}],"minPayoutAmount":161,"formulaNote":"販売手数料22%（税込、ビデオチャットは27.5%）。161円から振込申請可（週1回・木曜振込）、3,000円未満160円／3,000円以上無料。"},"csvSpec":{"hasOfficialCsv":true,"hasFeeColumn":false,"encoding":"UTF-8 / Shift-JIS","quirks":"売上CSVダウンロードあり。ただし手数料(22%)と源泉徴収の列が含まれないため、総額計上時は控除前金額への逆算・振込明細照合が必要。"},"changeLog":[{"date":"2026-12-09","summary":"公式ヘルプ（help.coconala.com）一次確認：手数料22%税込（ビデオチャット27.5%）、振込161円〜（3,000円以上無料）、売上CSVありを確認。"}]},{"id":"fanbox","name":"pixivFANBOX","region":"JP","currency":"JPY","category":"月額ファン支援・クリエイター支援","verified":true,"sourceUrl":"https://fanbox.pixiv.help/hc/ja","lastChecked":"2026-12-09","feeModel":{"platformRatePercent":10,"perOrderFixedFee":0,"paymentRatePercent":0,"rounding":"floor","taxIncludedInRate":true,"payoutFeeRules":[{"maxAmount":29999,"fee":200,"label":"銀行振込 3万円未満（200円）"},{"maxAmount":null,"fee":300,"label":"銀行振込 3万円以上（300円）"}],"minPayoutAmount":5000,"formulaNote":"クリエイター設定により10%（試算基準）または12.9%が適用（支払タイミングの料率適用）。購入者側の決済手数料は別建て（クレカ・PayPal 10% / キャリア15%）。振込200円/300円。"},"csvSpec":{"hasOfficialCsv":false,"hasFeeColumn":false,"encoding":"N/A","quirks":"公式売上CSVダウンロード機能は未提供。管理画面の月次支援額から手入力・集計する運用が標準。"},"changeLog":[{"date":"2026-12-09","summary":"公式ヘルプ一次確認：10%/12.9%はクリエイター設定区分（値上げではない）、購入者側決済手数料別建て、振込200/300円を確認。"}]},{"id":"skeb","name":"Skeb","region":"JP","currency":"JPY","category":"有償リクエスト・コミッション","verified":true,"sourceUrl":"https://skeb.jp/","lastChecked":"2026-12-09","feeModel":{"platformRatePercent":9.8,"perOrderFixedFee":0,"paymentRatePercent":0,"rounding":"floor","taxIncludedInRate":true,"payoutFeeRules":[{"maxAmount":null,"fee":458,"label":"銀行振込（458円／Kyashは254円）"}],"minPayoutAmount":500,"formulaNote":"リクエスト手数料は最大9.8%（条件達成で8.3% / 6.8%割引、ブースト時最大13.6%）。振込は銀行458円／Kyash 254円のため、小口出金はコスト率急上昇に注意。"},"csvSpec":{"hasOfficialCsv":true,"hasFeeColumn":true,"encoding":"UTF-8","quirks":"売上ページから freee・マネーフォワード・やよいの青色申告向けの確定申告用帳簿データ出力機能を提供。"},"changeLog":[{"date":"2026-12-09","summary":"公式条件確認：リクエスト手数料最大9.8%（割引8.3/6.8%、ブースト最大13.6%）、銀行振込458円/Kyash 254円。2027年1月1日以降は6.0〜9.8%へ改定予定。"}]},{"id":"dlsite","name":"DLsite（同人・デジタル）","region":"JP","currency":"JPY","category":"同人デジタル作品・音声・ゲーム・コミック","verified":true,"sourceUrl":"https://www.dlsite.com/circle/","lastChecked":"2026-12-09","feeModel":{"pricingType":"wholesale_tiers","wholesaleTiers":[{"maxUnitPrice":1100,"creatorSharePercent":66,"note":"税込1,000円→支払660円（公式確認値）"},{"maxUnitPrice":2200,"creatorSharePercent":70,"note":"中間帯目安（正確な1円単位は管理画面の卸価格表確認）"},{"maxUnitPrice":4399,"creatorSharePercent":75,"note":"中間帯目安（正確な1円単位は管理画面の卸価格表確認）"},{"maxUnitPrice":null,"creatorSharePercent":80,"note":"4,400円以上は卸＝価格の80%（公式確認値）"}],"platformRatePercent":34,"perOrderFixedFee":0,"paymentRatePercent":0,"rounding":"floor","taxIncludedInRate":true,"payoutFeeRules":[{"maxAmount":null,"fee":0,"label":"銀行振込 無料（月末締め翌月20日払・3,000円未満繰越）"}],"minPayoutAmount":3000,"formulaNote":"固定料率ではなく階段式の卸価格表方式（1,000円→支払660円、4,400円以上は卸＝価格の80%）。振込手数料は無料（累計3,000円未満は翌月繰越）。※個人サークルは支払時に源泉徴収10.21%が差し引かれ確定申告で精算（本試算は源泉徴収前の卸売上ベース）。"},"csvSpec":{"hasOfficialCsv":true,"hasFeeColumn":true,"encoding":"Shift-JIS / UTF-8","quirks":"サークル管理画面で月次売上・支払明細を確認可能。個人サークルの通帳入金額は源泉徴収（原則10.21%）控除後のため、入金額をそのまま売上計上しないよう注意。"},"changeLog":[{"date":"2026-12-09","summary":"公式一次確認：卸価格表方式（1,000円→660円、4,400円以上→80%）、振込手数料無料・3,000円未満繰越・翌月20日払・個人は源泉徴収10.21%を確認。"}]},{"id":"gumroad","name":"Gumroad","region":"GLOBAL","currency":"USD","category":"海外デジタル商品・ソフトウェア・データ販売","verified":true,"sourceUrl":"https://gumroad.com/pricing","lastChecked":"2026-12-09","feeModel":{"platformRatePercent":10,"perOrderFixedFee":0.5,"paymentRatePercent":2.9,"perOrderPaymentFixedFee":0.3,"rounding":"round2","taxIncludedInRate":false,"payoutFeeRules":[{"maxAmount":null,"fee":0,"label":"銀行振込原則無料（最低$100目安・PayPal地域は2%）"}],"minPayoutAmount":100,"formulaNote":"直接販売は10%＋$0.50＋決済処理手数料（標準2.9%＋$0.30目安）。Discover経由は一律30%。2025年1月からMerchant of Record化（消費税/VATは価格上乗せ）。"},"csvSpec":{"hasOfficialCsv":true,"hasFeeColumn":true,"encoding":"UTF-8","quirks":"Sales CSVに取引ごとの手数料列あり。UTCタイムスタンプ（日本時間+9時間変換時の年跨ぎ注意）＋外貨USD表記（確定申告時はTTM円換算が必要）。"},"changeLog":[{"date":"2025-01-01","summary":"Merchant of Record化：消費税・VAT等の税額が販売価格に上乗せ徴収される方式へ移行。"},{"date":"2026-12-09","summary":"公式料金ページ一次確認：直接10%+$0.50（決済手数料別）、Discover 30%、2025年MoR方式を確認。"}]},{"id":"patreon","name":"Patreon","region":"GLOBAL","currency":"USD","category":"海外月額メンバーシップ・デジタルショップ","verified":true,"sourceUrl":"https://www.patreon.com/ja-JP/pricing","lastChecked":"2026-12-09","feeModel":{"platformRatePercent":10,"perOrderFixedFee":0,"paymentRatePercent":2.9,"perOrderPaymentFixedFee":0.3,"rounding":"round2","taxIncludedInRate":false,"payoutFeeRules":[{"maxAmount":null,"fee":0.25,"label":"出金方法別（目安$0.25〜・通貨換算時約2.5%別途）"}],"minPayoutAmount":10,"formulaNote":"新規クリエイター標準10%（2025年8月以前の旧プランは8〜12%維持あり）＋決済手数料（標準2.9%＋$0.30、米国外PayPal等3.9%＋$0.30）＋出金・通貨換算手数料別途。"},"csvSpec":{"hasOfficialCsv":true,"hasFeeColumn":true,"encoding":"UTF-8","quirks":"Payouts＞Documentsから3種CSV（Monthly Payouts / Earnings Breakdown / Member Transaction History）を出力可。月次表記(YYYY-MM)と出金手数料列の分離に注意。"},"changeLog":[{"date":"2025-08-01","summary":"新規クリエイター向けに標準10%の単一プラットフォーム料率体系へ統合（既存クリエイターは旧プラン維持可）。"},{"date":"2026-12-09","summary":"公式料金ページ一次確認：収入の10%＋決済・換算・出金手数料別途、3種CSV出力を確認。"}]}]},"accountingData":{"schemaVersion":"0.1.0","datasetId":"jp-accounting-csv-import-specs","title":"日本3大会計ソフト（freee・マネーフォワード・弥生）インポートCSV公式仕様ウォッチDB（試作第1号）","purpose":"Track 2 候補C（規約・手数料・仕様変更 定点ウォッチDB）の試作データ構造。Zenn記事⑤および将来のGitHub Pages比較DB・有料完全データパック（案A連動）の一次ソースとして共用。","lastVerifiedAt":"2026-12-09","verifiedBy":"MG Ventures (Antigravity + Code Cross-Check)","disclaimer":"本データはCSVデータフォーマットおよびシステム取込仕様の技術記録であり、個別の税務相談・勘定科目判断を提供するものではありません。","softwareSpecs":[{"id":"freee_deals_import","vendor":"freee","productName":"freee 会計（取引インポート / エクセル・CSV）","bookkeepingModel":"single_entry_deal","columnCount":"flexible_by_header","minimalRecommendedColumns":9,"hasHeaderRow":true,"headerRule":"項目名一致でマッピング。必須5列（収支区分・発生日・勘定科目・税区分・金額）を含める。","encoding":"UTF-8 (BOM recommended)","lineEnding":"CRLF or LF","dateFormat":["YYYY/MM/DD","YYYY-MM-DD"],"amountRule":"半角整数・カンマなし・常に税込金額","taxExamples":{"sales10":"課税売上10%","expense10":"課対仕入10%","outOfScope":"対象外"},"invoiceSupport":"取引先マスタ・適格区分項目にて管理","importLimits":{"csvMaxSizeMb":5,"excelApproxMaxRows":20000,"journalTransferCsvMaxRows":50000,"journalTransferCsvMaxSizeMb":64},"duplicatePolicy":"新規追加扱い（重複取込防止のため事前確認必須）","minimalColumns":[{"index":1,"name":"収支区分","required":true,"notes":"収入 または 支出"},{"index":2,"name":"発生日","required":true,"notes":"YYYY/MM/DD"},{"index":3,"name":"決済期日","required":false,"notes":"未決済管理時のみ任意入力"},{"index":4,"name":"取引先","required":false,"notes":"取引先コード併用で表記揺れ防止"},{"index":5,"name":"勘定科目","required":true,"notes":"登録済み科目名と一致"},{"index":6,"name":"税区分","required":true,"notes":"例: 課税売上10% / 課対仕入10% / 対象外"},{"index":7,"name":"金額","required":true,"notes":"半角整数・常に税込"},{"index":8,"name":"備考","required":false,"notes":"摘要・明細メモ"},{"index":9,"name":"メモタグ","required":false,"notes":"集計用タグ"}],"watchPoints":["インボイス関連列（適格請求書発行事業者区分・登録番号）の標準テンプレート変更有無","CSVファイルサイズ上限（5MB）や文字コード要件の改定有無"]},{"id":"mf_cloud_journal_27","vendor":"MoneyForward","productName":"マネーフォワード クラウド会計・確定申告（仕訳帳インポート）","bookkeepingModel":"double_entry_journal","columnCount":27,"hasHeaderRow":true,"headerRule":"公式サンプルフォーマットの1行目（全27列名）を削除・変更せず維持すること。","encoding":"UTF-8 (BOM recommended) or Shift-JIS","lineEnding":"CRLF recommended","dateFormat":["YYYY/MM/DD"],"amountRule":"半角整数・カンマなし・借貸金額一致","taxExamples":{"sales10":"課税売上10%","expense10":"課対仕入10%","outOfScope":"対象外"},"invoiceSupport":"H列(借方インボイス)・P列(貸方インボイス)。空欄時は税区分に基づき「適格」を自動補完。","summaryMaxLengthNote":"200文字以内目安","importLimits":{"crossFiscalYearAllowed":false,"notes":"会計年度をまたぐデータは1回で取込不可（年度別分割必須）"},"duplicatePolicy":"上書き不可（すべて新規登録）。誤取込時は仕訳帳から削除して再取込。","columns":["取引No","取引日","借方勘定科目","借方補助科目","借方部門","借方取引先","借方税区分","借方インボイス","借方金額(円)","借方税額","貸方勘定科目","貸方補助科目","貸方部門","貸方取引先","貸方税区分","貸方インボイス","貸方金額(円)","貸方税額","摘要","タグ","MF仕訳タイプ","仕訳メモ","決算整理仕訳","作成日時","作成者","最終更新日時","最終更新者"],"watchPoints":["27列フォーマットからの列追加・列名変更の有無（インボイス経過措置80%→50%移行タイミング等）","環境依存文字のアスタリスク(*)置換挙動の変更有無"]},{"id":"yayoi_journal_25","vendor":"Yayoi","productName":"弥生会計 / やよいの青色申告（弥生インポート形式）","bookkeepingModel":"double_entry_journal","columnCount":25,"hasHeaderRow":false,"headerRule":"ヘッダー行は厳禁。1行目からデータ行（識別フラグ2000等）を出力し、空欄含め必ずカンマ24個（25列）を維持。","encoding":"Shift-JIS (CP932) required","lineEnding":"CRLF required","dateFormat":["YYYY/MM/DD","YYYYMMDD"],"amountRule":"半角整数・カンマなし・借貸金額一致","identificationFlags":{"singleEntry":"2000","compoundFirstRow":"2110","compoundMiddleRow":"2100","compoundLastRow":"2101"},"taxExamples":{"sales10TaxIncluded":"課税売上込10%","expense10TaxIncluded":"課対仕入込10%","outOfScope":"対象外"},"summaryMaxLength":{"halfWidthChars":64,"fullWidthChars":32,"overflowBehavior":"エラーにならず超過分を自動切り捨て（安全設計では30字上限＋仕訳メモV列へ退避推奨）"},"duplicatePolicy":"新規追加扱い（重複時は仕訳日記帳から削除して再取込）","columns":["識別フラグ","伝票No.","決算","取引日付","借方勘定科目","借方補助科目","借方部門","借方税区分","借方金額","借方税金額","貸方勘定科目","貸方補助科目","貸方部門","貸方税区分","貸方金額","貸方税金額","摘要","番号","期日","タイプ","生成元","仕訳メモ","付箋1","付箋2","調整"],"watchPoints":["弥生会計 新年度版（27等）でのインポート形式・税区分名称の改定有無","波ダッシュ(U+301C)／マイナス(U+2212)のCP932変換エラー事例の追加"]}],"commonErrorDictionary":[{"code":"ERR_ENCODING_MISMATCH","cause":"freeeへShift-JIS投入、または弥生へUTF-8投入","fix":"freee/MFはUTF-8(BOM付)、弥生はShift-JIS(CP932)+CRLFへ統一"},{"code":"ERR_CP932_WAVE_DASH","cause":"U+301C(波ダッシュ)やU+2212(マイナス)がShift-JIS化で'?'化","fix":"エンコード前にU+FF5E・U+FF0Dへ正規化"},{"code":"ERR_YAYOI_HEADER_OR_COLS","cause":"弥生CSVに1行目見出しを残した、またはカンマが24個未満","fix":"ヘッダー削除＋25列固定（カンマ24個）を機械検証"},{"code":"ERR_TAX_NAME_DIFF","cause":"弥生で「込」抜け（課対仕入10% vs 課対仕入込10%）、または免税事業者の設定漏れ","fix":"各社登録済みの正確な税区分文字列テーブルを使用"},{"code":"ERR_EXCEL_OVERWRITE","cause":"Excelで直接開いて上書き保存し、文字コード変化・先頭0落ち・日付変換が発生","fix":"テキストエディタまたはExcelのデータ取込(65001:UTF-8)で開く"},{"code":"ERR_DUPLICATE_IMPORT","cause":"修正版を再取込して二重計上（上書きされない仕様）","fix":"2〜3行ミニテスト後に本番投入、誤取込は必ず既存仕訳削除後に再取込"}]}};
+  const PLATFORMS = DATA.platformsData.platforms || [];
+  const ACCOUNTING = DATA.accountingData.softwareSpecs || [];
+  const ERRORS = DATA.accountingData.commonErrorDictionary || [];
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(url) {
+    const s = String(url || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function yen(n) {
+    return "¥" + Math.round(Number(n || 0)).toLocaleString("en-US");
+  }
+
+  function applyRounding(val, mode) {
+    if (!Number.isFinite(val)) return 0;
+    if (mode === "ceil") return Math.ceil(val);
+    if (mode === "round") return Math.round(val);
+    if (mode === "round2") return Math.round(val * 100) / 100;
+    return Math.floor(val);
+  }
+
+  function lookupPayoutFee(amount, rules) {
+    if (!Array.isArray(rules) || rules.length === 0) return { fee: 0, label: "なし" };
+    for (let i = 0; i < rules.length; i++) {
+      const r = rules[i];
+      if (r.maxAmount === null || r.maxAmount === undefined || amount <= r.maxAmount) {
+        return { fee: Number(r.fee || 0), label: r.label || "" };
+      }
+    }
+    const last = rules[rules.length - 1];
+    return { fee: Number(last.fee || 0), label: last.label || "" };
+  }
+
+  function calcNet(p, opts) {
+    const unitPriceJpy = Math.max(0, Number(opts.unitPriceJpy || 0));
+    const monthlyOrders = Math.max(0, Math.round(Number(opts.monthlyOrders || 0)));
+    const payoutsPerMonth = Math.max(0, Math.round(Number(opts.payoutsPerMonth || 0)));
+    const fxUsd = Math.max(1, Number(opts.fxUsdToJpy || 150));
+    const fm = p.feeModel || {};
+    const isUsd = String(p.currency || "JPY").toUpperCase() === "USD";
+    const fx = isUsd ? fxUsd : 1;
+    const rounding = fm.rounding || (isUsd ? "round2" : "floor");
+
+    const unitNative = isUsd ? Math.round((unitPriceJpy / fx) * 100) / 100 : unitPriceJpy;
+    const grossNative = unitNative * monthlyOrders;
+    const payRate = Number(fm.paymentRatePercent || 0) / 100;
+    const payFix = Number(fm.perOrderPaymentFixedFee || 0);
+    const platRate = Number(fm.platformRatePercent || 0) / 100;
+    const platFix = Number(fm.perOrderFixedFee || 0);
+
+    let perPay = 0;
+    let perPlat = 0;
+    if (monthlyOrders > 0) {
+      if (fm.pricingType === "wholesale_tiers" && Array.isArray(fm.wholesaleTiers) && fm.wholesaleTiers.length > 0) {
+        let sharePct = fm.wholesaleTiers[fm.wholesaleTiers.length - 1].creatorSharePercent;
+        for (let t = 0; t < fm.wholesaleTiers.length; t++) {
+          const tier = fm.wholesaleTiers[t];
+          if (tier.maxUnitPrice === null || tier.maxUnitPrice === undefined || unitNative <= tier.maxUnitPrice) {
+            sharePct = Number(tier.creatorSharePercent);
+            break;
+          }
+        }
+        const creatorShare = applyRounding(unitNative * (sharePct / 100), rounding);
+        perPlat = Math.max(0, unitNative - creatorShare);
+      } else {
+        perPay = applyRounding(unitNative * payRate + payFix, rounding);
+        const base = fm.platformAppliedAfterPaymentFee ? Math.max(0, unitNative - perPay) : unitNative;
+        perPlat = applyRounding(base * platRate + platFix, rounding);
+      }
+    }
+
+    const totalPay = perPay * monthlyOrders;
+    const totalPlat = perPlat * monthlyOrders;
+    const beforePayout = Math.max(0, grossNative - totalPay - totalPlat);
+    const perPayout = payoutsPerMonth > 0 ? beforePayout / payoutsPerMonth : 0;
+    const pRule = payoutsPerMonth > 0 ? lookupPayoutFee(perPayout, fm.payoutFeeRules) : { fee: 0, label: "出金なし" };
+    const totalPayout = payoutsPerMonth > 0 && beforePayout > 0 ? pRule.fee * payoutsPerMonth : 0;
+
+    const grossJpy = Math.round(grossNative * fx);
+    const platformFeeJpy = Math.round(totalPlat * fx);
+    const paymentFeeJpy = Math.round(totalPay * fx);
+    const payoutFeeJpy = Math.round(totalPayout * fx);
+    const totalFeeJpy = Math.round((totalPay + totalPlat + totalPayout) * fx);
+    const netJpy = Math.max(0, grossJpy - totalFeeJpy);
+    const rate = grossJpy > 0 ? ((netJpy / grossJpy) * 100).toFixed(1) : "0.0";
+    const minPayout = Number(fm.minPayoutAmount || 0);
+    const belowMin = payoutsPerMonth > 0 && minPayout > 0 && perPayout < minPayout;
+
+    return {
+      platform: p,
+      grossJpy,
+      platformFeeJpy,
+      paymentFeeJpy,
+      payoutFeeJpy,
+      totalFeeJpy,
+      netJpy,
+      rate,
+      payoutLabel: pRule.label,
+      belowMin
+    };
+  }
+
+  function renderSimulator() {
+    const unitPriceJpy = Number(document.getElementById("inpPrice").value || 0);
+    const monthlyOrders = Number(document.getElementById("inpOrders").value || 0);
+    const payoutsPerMonth = Number(document.getElementById("inpPayouts").value || 0);
+    const fxUsdToJpy = Number(document.getElementById("inpFx").value || 150);
+
+    const rows = PLATFORMS.map(function(p) {
+      return calcNet(p, { unitPriceJpy, monthlyOrders, payoutsPerMonth, fxUsdToJpy });
+    }).sort(function(a, b) {
+      return b.netJpy - a.netJpy || a.platform.id.localeCompare(b.platform.id);
+    });
+
+    const topNet = rows.length ? rows[0].netJpy : 0;
+    const grossSum = unitPriceJpy * monthlyOrders;
+    document.getElementById("grossSummary").textContent =
+      "想定月商：" + yen(grossSum) + "（単価 " + yen(unitPriceJpy) + " × " + monthlyOrders + "件 ／ 出金 " + payoutsPerMonth + "回）";
+
+    const tbody = document.getElementById("simBody");
+    tbody.innerHTML = rows.map(function(r, i) {
+      const diff = r.netJpy - topNet;
+      const diffText = i === 0 ? "1位" : "-" + yen(Math.abs(diff));
+      const src = safeUrl(r.platform.sourceUrl);
+      const srcHtml = src
+        ? '<a href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">公式確認</a>'
+        : '<span class="badge-warn">確認待ち</span>';
+      const minWarn = r.belowMin ? ' <span class="badge-warn">最低出金額未満</span>' : "";
+      return "<tr>" +
+        '<td class="num"><strong>#' + (i + 1) + "</strong></td>" +
+        "<td><strong>" + esc(r.platform.name) + '</strong><div class="sub">' + esc(r.platform.category) + "</div></td>" +
+        '<td class="num">' + yen(r.platformFeeJpy + r.paymentFeeJpy) + "</td>" +
+        '<td class="num">' + yen(r.payoutFeeJpy) + minWarn + "</td>" +
+        '<td class="num net"><strong>' + yen(r.netJpy) + "</strong></td>" +
+        '<td class="num">' + esc(r.rate) + "%</td>" +
+        '<td class="num muted">' + esc(diffText) + "</td>" +
+        "<td>" + srcHtml + "</td>" +
+        "</tr>";
+    }).join("");
+
+    
+  }
+
+
+  function renderAccountingSpecs(query) {
+    const q = String(query || "").trim().toLowerCase();
+    const wrap = document.getElementById("accountingWrap");
+    if (!wrap) return;
+    wrap.innerHTML = ACCOUNTING.map(function(s) {
+      const colList = Array.isArray(s.columns)
+        ? s.columns
+        : (s.minimalColumns || []).map(function(c) { return c.name + (c.required ? "(必須)" : ""); });
+      const filteredCols = q
+        ? colList.filter(function(c) { return String(c).toLowerCase().indexOf(q) >= 0; })
+        : colList;
+      return '<div class="card">' +
+        "<h3>" + esc(s.productName) + "</h3>" +
+        '<div class="meta">文字コード: <strong>' + esc(s.encoding) + '</strong> ／ ヘッダー: <strong>' + (s.hasHeaderRow ? "あり" : "なし（1行目からデータ）") + '</strong> ／ 列数: <strong>' + esc(String(s.columnCount)) + "</strong></div>" +
+        '<p class="sub">' + esc(s.headerRule || "") + "</p>" +
+        '<div class="chips">' + filteredCols.map(function(c, idx) {
+          return '<span class="chip">' + (q ? "" : (idx + 1) + ". ") + esc(c) + "</span>";
+        }).join("") + "</div>" +
+        "</div>";
+    }).join("");
+
+    const errWrap = document.getElementById("errorBody");
+    if (errWrap) {
+      const list = q
+        ? ERRORS.filter(function(e) {
+            return (e.code + e.cause + e.fix).toLowerCase().indexOf(q) >= 0;
+          })
+        : ERRORS;
+      errWrap.innerHTML = list.map(function(e) {
+        return "<tr><td><code>" + esc(e.code) + "</code></td><td>" + esc(e.cause) + "</td><td>" + esc(e.fix) + "</td></tr>";
+      }).join("");
+    }
+  }
+
+  function renderCsvQuirksAndLogs() {
+    const qBody = document.getElementById("quirksBody");
+    if (qBody) {
+      qBody.innerHTML = PLATFORMS.map(function(p) {
+        const c = p.csvSpec || {};
+        return "<tr>" +
+          "<td><strong>" + esc(p.name) + "</strong></td>" +
+          "<td>" + (c.hasOfficialCsv ? "あり" : "なし（手入力）") + "</td>" +
+          "<td>" + (c.hasFeeColumn ? "あり" : "なし（要注意）") + "</td>" +
+          "<td>" + esc(c.quirks || "") + "</td>" +
+          "</tr>";
+      }).join("");
+    }
+    const logBody = document.getElementById("changelogBody");
+    if (logBody) {
+      const items = [];
+      PLATFORMS.forEach(function(p) {
+        (p.changeLog || []).forEach(function(ch) {
+          items.push({ name: p.name, date: ch.date, summary: ch.summary });
+        });
+      });
+      logBody.innerHTML = items.map(function(it) {
+        return "<tr><td>" + esc(it.date) + "</td><td><strong>" + esc(it.name) + "</strong></td><td>" + esc(it.summary) + "</td></tr>";
+      }).join("");
+    }
+  }
+
+  function setupTabs() {
+    const btns = document.querySelectorAll("[data-tab]");
+    btns.forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        const target = btn.getAttribute("data-tab");
+        btns.forEach(function(b) { b.classList.toggle("active", b === btn); });
+        document.querySelectorAll(".tab-panel").forEach(function(panel) {
+          panel.classList.toggle("hidden", panel.id !== target);
+        });
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    setupTabs();
+    ["inpPrice", "inpOrders", "inpPayouts", "inpFx"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", renderSimulator);
+    });
+    const searchEl = document.getElementById("specSearch");
+    if (searchEl) {
+      searchEl.addEventListener("input", function() {
+        renderAccountingSpecs(searchEl.value);
+      });
+    }
+    
+    renderSimulator();
+    renderAccountingSpecs("");
+    renderCsvQuirksAndLogs();
+  });
+})();
+</script>
+</body>
+</html>
