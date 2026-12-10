@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>【2027年2月 STORES値上げ対応】BASE・STORES・Shopify・BOOTH・note「月商別・固定費込み手取り＆損益分岐」シミュレーター</title>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#1d4ed8; --ok:#047857; --danger:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:1120px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:22px 24px; border-radius:14px; margin-bottom:14px; }
+  header h1 { margin:0 0 6px; font-size:1.02rem; line-height:1.35; letter-spacing:-0.015em; }
+  header p { margin:0; font-size:0.87rem; opacity:0.92; }
+  .banner-ok { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:10px 14px; border-radius:10px; margin-bottom:12px; font-size:0.86rem; }
+  .alert-hike { background:#fef2f2; border-left:4px solid var(--danger); color:#7f1d1d; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:0.86rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:10px; }
+  .controls label { display:block; font-size:0.78rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
+  .controls input, .controls select { width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.92rem; background:#fff; }
+  .toggles { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:10px; font-size:0.84rem; font-weight:600; }
+  .summary { font-size:0.92rem; font-weight:800; color:var(--brand); margin:8px 0 12px; }
+  table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+  th, td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
+  td:last-child { white-space:nowrap; }
+  th { background:#f1f5f9; font-size:0.77rem; color:#334155; white-space:nowrap; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .net { color:var(--ok); }
+  .muted { color:var(--muted); }
+  .sub { font-size:0.75rem; color:var(--muted); margin-top:2px; }
+  .badge-ok { display:inline-block; background:#dcfce7; color:#166534; font-size:0.72rem; padding:1px 7px; border-radius:999px; font-weight:700; }
+  .badge-danger { display:inline-block; background:#fee2e2; color:#991b1b; font-size:0.72rem; padding:1px 7px; border-radius:999px; font-weight:700; }
+  .callout { background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:10px; padding:12px 14px; margin-top:14px; font-size:0.86rem; }
+  .cta-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:14px 16px; margin-top:14px; }
+  .cta-links { display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; }
+  .cta-links a { color:var(--brand); font-weight:700; text-decoration:none; font-size:0.85rem; }
+  footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); font-size:0.78rem; color:var(--muted); }
+  footer a { color:var(--brand); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>【2027年2月 STORES値上げ対応】BASE・STORES・Shopify・BOOTH・note「月商別・固定費込み手取り＆損益分岐」シミュレーター</h1>
+    <p>「月額0円」と「有料プラン」の逆転ラインを一瞬で可視化。STORES 2026年12月フリー改定(+40円)＆2027年2月スタンダード値上げ(+50〜75%)まで一次公式実測で完全反映。</p>
+  </header>
+  <div class="banner-ok">✅ <strong>2026年12月10日 公式料金ページ一次検証済み</strong>（全5サービス8プラン ／ 外部通信ゼロ CSP 適用）</div>
+  <div class="alert-hike">🚨 <strong>重要改定アラート（STORES ネットショップ）：</strong>①2026年12月1日からフリープランに「1注文+40円」が追加（5.5%+40円〜）。②2027年2月1日以降の更新からスタンダードプラン（旧ベーシック）が <strong>年契約 3,300円→4,950円（+50%）／月契約 3,960円→6,930円（+75%）</strong> に大幅値上げされます。</div>
+
+  <div class="card">
+    <div class="controls">
+      <div>
+        <label for="inpPrice">平均客単価（円）</label>
+        <input id="inpPrice" type="number" min="100" step="100" value="3000">
+      </div>
+      <div>
+        <label for="inpOrders">月間販売件数（件）</label>
+        <input id="inpOrders" type="number" min="1" step="10" value="100">
+      </div>
+      <div>
+        <label for="selBilling">有料プランの契約サイクル</label>
+        <select id="selBilling">
+          <option value="annual" selected>年契約（割安・標準比較）</option>
+          <option value="monthly">月契約（短期・柔軟）</option>
+        </select>
+      </div>
+    </div>
+    <div class="toggles">
+      <label><input id="chkHike" type="checkbox" checked> STORES 2027年2月値上げ後（年4,950円／月6,930円）で計算</label>
+      <label><input id="chkShopifyTax" type="checkbox" checked> Shopify 月額に消費税10%を加算（保守的税込換算）</label>
+      <label><input id="chkPayout" type="checkbox" checked> 月1回の振込手数料・事務手数料を含める</label>
+    </div>
+    <div id="summaryLine" class="summary"></div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">順位</th>
+            <th>サービス・プラン</th>
+            <th class="num">月額固定費</th>
+            <th class="num">決済＋利用料</th>
+            <th class="num">月間コスト計</th>
+            <th class="num">月間実質手取り</th>
+            <th class="num">1位との差</th>
+            <th>公式出典</th>
+          </tr>
+        </thead>
+        <tbody id="ecBody"></tbody>
+      </table>
+    </div>
+    <div id="storesVsShopify" class="callout"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 10px;font-size:1.03rem;">📈 月商レンジ別「手取り1位」自動マップ（現在の客単価基準）</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">月商目安</th>
+            <th>最も手取りが多いプラン</th>
+            <th class="num">月間手取り（実質コスト率）</th>
+            <th>2位との差</th>
+          </tr>
+        </thead>
+        <tbody id="tierBody"></tbody>
+      </table>
+    </div>
+    <div class="cta-box">
+      <strong>💡 確定申告＆複数販路の集計もオフラインで最小コスト化：</strong>
+      <div class="cta-links">
+        <a href="https://mscsupport2026-lab.github.io/fee-watch/" target="_blank" rel="noopener noreferrer">▶ クリエイター8販路 手取り計算DB（BOOTH/note/ココナラ/DLsite等）</a>
+        <a href="https://mscsupport2026-lab.github.io/accounting-cost-watch/" target="_blank" rel="noopener noreferrer">▶ 会計ソフト3社「2年目以降＆3年累計」コスト比較</a>
+        <a href="https://mscsupport2026-lab.github.io/kuricho-csv-demo/" target="_blank" rel="noopener noreferrer">▶ クリ帳CSV 無料デモ（売上CSV→会計3社CSV）</a>
+        <a href="https://note.com/hiroshima1989/n/nd403af6a657d" target="_blank" rel="noopener noreferrer">▶ 8販路手取り＆会計3社CSV完全ガイド（note ¥899）</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 10px;font-size:1.03rem;">料金改定・確認ログ</h2>
+    <table>
+      <thead><tr><th>日付</th><th>対象</th><th>確認内容</th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div>※本ページは2026年12月10日時点の各社公式料金ページに基づく試算リファレンスです（標準クレジットカード決済・国内販売基準。PayPal/Amazon Pay/PAY IDアプリ注文や有料アプリ追加費は別途異なります）。契約前には必ず各社公式サイトの最新規約をご確認ください。</div>
+    <div style="margin-top:6px;">
+      MG Ventures：<a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer">無料ローカルツール館（全10ツール）</a> ／
+      <a href="https://mg-ventures.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH ショップ</a>
+    </div>
+  </footer>
+</div>
+<script>
+(function() {
+  "use strict";
+  const PAYLOAD = {"version":"1.0.0","data":{"schemaVersion":"1.0.0","edition":"2026-12","currency":"JPY","dataStatus":"VERIFIED","lastVerifiedAt":"2026-12-10","notes":"2026-12-10 一次公式確認完了（BASE・STORES・Shopify・BOOTH・note）。STORESの2026年12月フリープラン+40円改定および2027年2月1日スタンダード大幅値上げ（年4,950円／月6,930円税込）を厳密反映。Shopify日本は管理画面の消費税課税有無をトグルで切替可能。","vendors":{"base":{"name":"BASE","sourceUrl":"https://thebase.com/price/","verified":true},"stores":{"name":"STORES ネットショップ","sourceUrl":"https://stores.fun/pricing","verified":true},"shopify":{"name":"Shopify（日本）","sourceUrl":"https://www.shopify.com/jp/pricing","verified":true},"booth":{"name":"BOOTH","sourceUrl":"https://booth.pm/help/guide/sell","verified":true},"note":{"name":"note","sourceUrl":"https://www.help-note.com/hc/ja/articles/360000235582","verified":true}},"plans":[{"id":"booth_std","vendorId":"booth","vendorName":"BOOTH","planName":"通常出品（月額0円）","monthlyFeeMonthlyJpy":0,"monthlyFeeAnnualJpy":0,"monthlyFeeMonthly2027Jpy":null,"monthlyFeeAnnual2027Jpy":null,"fixedFeeIsExTax":false,"feeModel":"rate_plus_fixed","ratePercent":5.6,"fixedPerOrderJpy":45,"payoutFeeJpy":200,"lowPayoutExtraFeeThresholdJpy":0,"lowPayoutExtraFeeJpy":0,"note":"月額0円。売上×5.6%＋45円（決済込）。振込手数料は楽天銀行200円（他行300円／PayPal無料）。同人・デジタル配布に最強。"},{"id":"stores_free","vendorId":"stores","vendorName":"STORES","planName":"フリー（2026/12改定済）","monthlyFeeMonthlyJpy":0,"monthlyFeeAnnualJpy":0,"monthlyFeeMonthly2027Jpy":null,"monthlyFeeAnnual2027Jpy":null,"fixedFeeIsExTax":false,"feeModel":"rate_plus_fixed","ratePercent":5.5,"fixedPerOrderJpy":40,"payoutFeeJpy":275,"lowPayoutExtraFeeThresholdJpy":0,"lowPayoutExtraFeeJpy":0,"note":"月額0円。2026年12月1日改定で1注文+40円加算（通常5.5%＋40円〜）。振込手数料275円（1万円以上）。"},{"id":"base_standard","vendorId":"base","vendorName":"BASE","planName":"スタンダード（月額0円）","monthlyFeeMonthlyJpy":0,"monthlyFeeAnnualJpy":0,"monthlyFeeMonthly2027Jpy":null,"monthlyFeeAnnual2027Jpy":null,"fixedFeeIsExTax":false,"feeModel":"rate_plus_fixed","ratePercent":6.6,"fixedPerOrderJpy":40,"payoutFeeJpy":250,"lowPayoutExtraFeeThresholdJpy":20000,"lowPayoutExtraFeeJpy":500,"note":"月額0円。決済3.6%+40円＋サービス利用料3%＝計6.6%+40円。振込250円（申請額2万円未満は事務手数料+500円）。"},{"id":"shopify_basic","vendorId":"shopify","vendorName":"Shopify","planName":"Basic（Shopify Payments）","monthlyFeeMonthlyJpy":4850,"monthlyFeeAnnualJpy":3650,"monthlyFeeMonthly2027Jpy":null,"monthlyFeeAnnual2027Jpy":null,"fixedFeeIsExTax":true,"feeModel":"rate_plus_fixed","ratePercent":3.55,"fixedPerOrderJpy":0,"payoutFeeJpy":0,"lowPayoutExtraFeeThresholdJpy":0,"lowPayoutExtraFeeJpy":0,"note":"年払い3,650円／月払い4,850円（税別基準）。国内カード3.55%・注文固定費0円・振込手数料0円。2027年2月以降はSTORESスタンダードより全項目で割安。"},{"id":"stores_standard","vendorId":"stores","vendorName":"STORES","planName":"スタンダード（旧ベーシック）","monthlyFeeMonthlyJpy":3960,"monthlyFeeAnnualJpy":3300,"monthlyFeeMonthly2027Jpy":6930,"monthlyFeeAnnual2027Jpy":4950,"fixedFeeIsExTax":false,"feeModel":"rate_plus_fixed","ratePercent":3.6,"fixedPerOrderJpy":0,"payoutFeeJpy":275,"lowPayoutExtraFeeThresholdJpy":0,"lowPayoutExtraFeeJpy":0,"note":"通常決済3.6%〜・振込275円。2027年2月1日以降の更新から年契約3,300→4,950円（+50%）、月契約3,960→6,930円（+75%）へ大幅値上げ予告済（すべて税込）。"},{"id":"shopify_grow","vendorId":"shopify","vendorName":"Shopify","planName":"Grow（旧スタンダード）","monthlyFeeMonthlyJpy":13500,"monthlyFeeAnnualJpy":10100,"monthlyFeeMonthly2027Jpy":null,"monthlyFeeAnnual2027Jpy":null,"fixedFeeIsExTax":true,"feeModel":"rate_plus_fixed","ratePercent":3.4,"fixedPerOrderJpy":0,"payoutFeeJpy":0,"lowPayoutExtraFeeThresholdJpy":0,"lowPayoutExtraFeeJpy":0,"note":"年払い10,100円／月払い13,500円（税別基準）。国内カード3.4%・振込手数料0円・外部決済取引手数料1%。"},{"id":"base_growth","vendorId":"base","vendorName":"BASE","planName":"グロースプラン","monthlyFeeMonthlyJpy":19980,"monthlyFeeAnnualJpy":16580,"monthlyFeeMonthly2027Jpy":null,"monthlyFeeAnnual2027Jpy":null,"fixedFeeIsExTax":false,"feeModel":"rate_plus_fixed","ratePercent":2.9,"fixedPerOrderJpy":0,"payoutFeeJpy":250,"lowPayoutExtraFeeThresholdJpy":20000,"lowPayoutExtraFeeJpy":500,"note":"年払い16,580円／月払い19,980円（税込）。決済2.9%・利用料0%で月商200万円前後からShopifyより割安に逆転。"},{"id":"note_card","vendorId":"note","vendorName":"note","planName":"有料記事・マガジン（クレカ決済）","monthlyFeeMonthlyJpy":0,"monthlyFeeAnnualJpy":0,"monthlyFeeMonthly2027Jpy":null,"monthlyFeeAnnual2027Jpy":null,"fixedFeeIsExTax":false,"feeModel":"note_two_stage","paymentFeePercent":5,"platformFeePercent":10,"payoutFeeJpy":270,"lowPayoutExtraFeeThresholdJpy":0,"lowPayoutExtraFeeJpy":0,"note":"月額0円。クレカ事務手数料5%控除後の残額に利用料10%（実質14.5%）＋振込270円。SEO・集客力は抜群だが手数料率は高め。"}],"changeLog":[{"date":"2026-12-01","vendor":"STORES フリー","summary":"フリープランの決済手数料に1注文あたり一律40円（税込）を加算（通常5.5%＋40円〜）。"},{"date":"2026-12-10","vendor":"5サービス一次確定","summary":"BASE・STORES・Shopify（日本）・BOOTH・note の公式料金・振込手数料を一次確認完了。"},{"date":"2027-02-01","vendor":"STORES スタンダード（予告）","summary":"2027年2月1日以降の契約更新分から、年契約3,300円→4,950円（+50%）、月契約3,960円→6,930円（+75%）税込へ改定予告。"}]}};
+  const DATA = PAYLOAD.data;
+  const PLANS = DATA.plans || [];
+  const VENDORS = DATA.vendors || {};
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(u) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function yen(n) {
+    const v = Math.round(Number(n || 0));
+    return (v < 0 ? "-¥" : "¥") + Math.abs(v).toLocaleString("en-US");
+  }
+
+  function calc(plan, opts) {
+    const gross = opts.unitPrice * opts.orders;
+    let fixed = opts.billing === "annual" ? Number(plan.monthlyFeeAnnualJpy || 0) : Number(plan.monthlyFeeMonthlyJpy || 0);
+    let hikeApplied = false;
+    if (opts.applyHike) {
+      const hv = opts.billing === "annual" ? plan.monthlyFeeAnnual2027Jpy : plan.monthlyFeeMonthly2027Jpy;
+      if (typeof hv === "number") { fixed = hv; hikeApplied = true; }
+    }
+    if (plan.fixedFeeIsExTax && opts.shopifyTax && fixed > 0) {
+      fixed = Math.round(fixed * 1.1);
+    }
+    let varFee = 0;
+    if (plan.feeModel === "note_two_stage") {
+      const pf = Math.round(opts.unitPrice * (Number(plan.paymentFeePercent || 5) / 100));
+      const uf = Math.round((opts.unitPrice - pf) * (Number(plan.platformFeePercent || 10) / 100));
+      varFee = (pf + uf) * opts.orders;
+    } else {
+      const per = Math.round(opts.unitPrice * (Number(plan.ratePercent || 0) / 100)) + Number(plan.fixedPerOrderJpy || 0);
+      varFee = per * opts.orders;
+    }
+    const prePayout = gross - varFee;
+    let payFee = 0;
+    if (opts.includePayout) {
+      payFee = Number(plan.payoutFeeJpy || 0);
+      if (Number(plan.lowPayoutExtraFeeThresholdJpy || 0) > 0 && prePayout < Number(plan.lowPayoutExtraFeeThresholdJpy)) {
+        payFee += Number(plan.lowPayoutExtraFeeJpy || 0);
+      }
+    }
+    const totalCost = fixed + varFee + payFee;
+    const net = gross - totalCost;
+    return {
+      plan, gross, fixed, varFee, payFee, totalCost, net,
+      annualNet: net * 12,
+      costRate: ((totalCost / gross) * 100).toFixed(2),
+      hikeApplied
+    };
+  }
+
+  function render() {
+    const unitPrice = Math.max(100, Math.round(Number(document.getElementById("inpPrice").value || 3000)));
+    const orders = Math.max(1, Math.round(Number(document.getElementById("inpOrders").value || 100)));
+    const billing = document.getElementById("selBilling").value;
+    const applyHike = document.getElementById("chkHike").checked;
+    const shopifyTax = document.getElementById("chkShopifyTax").checked;
+    const includePayout = document.getElementById("chkPayout").checked;
+
+    const opts = { unitPrice, orders, billing, applyHike, shopifyTax, includePayout };
+    const rows = PLANS.map(function(p) { return calc(p, opts); })
+      .sort(function(a, b) { return b.net - a.net || a.plan.id.localeCompare(b.plan.id); });
+
+    const bestNet = rows[0].net;
+    const gross = unitPrice * orders;
+
+    document.getElementById("summaryLine").textContent =
+      "月商 " + yen(gross) + "（単価 " + yen(unitPrice) + " × " + orders + "件／" +
+      (billing === "annual" ? "年契約" : "月契約") + "・" +
+      (applyHike ? "STORES 2027年2月値上げ後" : "STORES 現行価格") + "）の月間・年間手取りランキング";
+
+    document.getElementById("ecBody").innerHTML = rows.map(function(r, idx) {
+      const p = r.plan;
+      const v = VENDORS[p.vendorId] || {};
+      const src = safeUrl(v.sourceUrl);
+      const srcHtml = src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">公式確認</a>' : "—";
+      const hikeBadge = r.hikeApplied ? ' <span class="badge-danger">2027/2改定後</span>' : "";
+      const diffM = r.net - bestNet;
+      const diffY = diffM * 12;
+      const diffHtml = idx === 0
+        ? '<span class="badge-ok">手取り1位</span>'
+        : '<div class="muted">' + yen(diffM) + '/月</div><div class="sub">年 ' + yen(diffY) + "</div>";
+
+      return "<tr>" +
+        '<td class="num"><strong>#' + (idx + 1) + "</strong></td>" +
+        "<td><strong>" + esc(p.vendorName) + " " + esc(p.planName) + "</strong>" + hikeBadge +
+        '<div class="sub">' + esc(p.note) + "</div></td>" +
+        '<td class="num">' + yen(r.fixed) + "</td>" +
+        '<td class="num">' + yen(r.varFee) + '<div class="sub">振込 ' + yen(r.payFee) + "</div></td>" +
+        '<td class="num">' + yen(r.totalCost) + '<div class="sub">実質 ' + esc(r.costRate) + "%</div></td>" +
+        '<td class="num net"><strong>' + yen(r.net) + '</strong><div class="sub">年 ' + yen(r.annualNet) + "</div></td>" +
+        '<td class="num">' + diffHtml + "</td>" +
+        "<td>" + srcHtml + "</td>" +
+        "</tr>";
+    }).join("");
+
+    // Render revenue tier winner map
+    const tiers = [50000, 150000, 300000, 500000, 1000000, 2500000];
+    document.getElementById("tierBody").innerHTML = tiers.map(function(tg) {
+      const o = Math.max(1, Math.round(tg / unitPrice));
+      const tr = PLANS.map(function(p) { return calc(p, { unitPrice, orders: o, billing, applyHike, shopifyTax, includePayout }); })
+        .sort(function(a, b) { return b.net - a.net || a.plan.id.localeCompare(b.plan.id); });
+      const w = tr[0];
+      const s = tr[1];
+      return "<tr>" +
+        '<td class="num"><strong>' + yen(o * unitPrice) + '</strong><div class="sub">(' + o + "件)</div></td>" +
+        '<td><span class="badge-ok">' + esc(w.plan.vendorName) + " " + esc(w.plan.planName) + "</span></td>" +
+        '<td class="num net"><strong>' + yen(w.net) + '</strong>（実質' + esc(w.costRate) + "%）</td>" +
+        "<td>" + esc(s.plan.vendorName) + " " + esc(s.plan.planName) + "（差 +" + yen(w.net - s.net) + "/月）</td>" +
+        "</tr>";
+    }).join("");
+
+    // Render STORES 2027/2 vs Shopify Basic callout
+    const st = rows.find(function(r) { return r.plan.id === "stores_standard"; });
+    const sh = rows.find(function(r) { return r.plan.id === "shopify_basic"; });
+    const callout = document.getElementById("storesVsShopify");
+    if (st && sh && callout) {
+      const diff = sh.net - st.net;
+      callout.innerHTML =
+        "<strong>STORES スタンダード（" + (applyHike ? "2027/2改定後" : "現行") + "）vs Shopify Basic 比較（現在の月商 " + yen(gross) + "）：</strong>" +
+        " Shopify Basic の方が <strong>月 " + yen(diff) + "（年間 " + yen(diff * 12) + "）" + (diff >= 0 ? "手取りが多い" : "手取りが少ない") + "</strong> 結果です。" +
+        "（2027年2月の改定後、STORES スタンダードは年契約4,950円／月契約6,930円・決済3.6%・振込275円となり、Shopify Basic［年3,650円税別・3.55%・振込0円］に全項目で逆転されます。）";
+    }
+  }
+
+  function renderLogs() {
+    document.getElementById("logBody").innerHTML = (DATA.changeLog || []).map(function(c) {
+      return "<tr><td>" + esc(c.date) + "</td><td><strong>" + esc(c.vendor) + "</strong></td><td>" + esc(c.summary) + "</td></tr>";
+    }).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    ["inpPrice", "inpOrders", "selBilling", "chkHike", "chkShopifyTax", "chkPayout"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      }
+    });
+    render();
+    renderLogs();
+  });
+})();
+</script>
+</body>
+</html>

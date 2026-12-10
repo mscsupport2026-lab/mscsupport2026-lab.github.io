@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="description" content="MG Ventures — 100% offline, single-file HTML local tools for creators, freelancers, and contract review. Zero cloud uploads, zero subscriptions.">
+<title>MG Ventures — 100% Offline Local Tools Hub / 無料ローカルツール館</title>
+<style>
+  :root {
+    --bg: #071022; --bg2: #0d1a33; --surface: #111f3a; --surface-hover: #162748;
+    --border: rgba(148, 163, 184, 0.22); --text: #f1f5f9; --muted: #94a3b8;
+    --cyan: #38bdf8; --emerald: #10b981; --emerald-soft: rgba(16, 185, 129, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 18% 12%, rgba(56,189,248,0.14), transparent 40%),
+                radial-gradient(circle at 85% 22%, rgba(16,185,129,0.12), transparent 42%),
+                linear-gradient(180deg, var(--bg) 0%, #09142b 100%);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .topbar {
+    max-width: 1160px; margin: 0 auto; padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 900; font-size: 1.08rem; letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); display: inline-block; }
+  .lang-switch { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+  .lang-switch button {
+    border: none; background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .lang-switch button.active { background: var(--cyan); color: #052236; }
+
+  .hero { max-width: 1160px; margin: 12px auto 28px; padding: 0 20px; text-align: center; }
+  .hero-pill {
+    display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em;
+    color: #6ee7b7; background: var(--emerald-soft); border: 1px solid rgba(52, 211, 153, 0.55);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .hero h1 { margin: 0 0 12px; font-size: clamp(1.7rem, 3.6vw, 2.55rem); line-height: 1.22; letter-spacing: -0.01em; }
+  .hero p { margin: 0 auto; max-width: 760px; color: #cbd5e1; font-size: 0.96rem; }
+
+  .trust-grid {
+    max-width: 1160px; margin: 26px auto 24px; padding: 0 20px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
+  }
+  .trust-card {
+    background: rgba(17, 31, 58, 0.76); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  .trust-card strong { display: block; color: var(--cyan); font-size: 0.92rem; margin-bottom: 4px; }
+  .trust-card span { font-size: 0.82rem; color: var(--muted); }
+
+  .filter-bar {
+    max-width: 1160px; margin: 6px auto 10px; padding: 0 20px;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  }
+  .filter-btn {
+    cursor: pointer; border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+    color: #cbd5e1; padding: 8px 15px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+  }
+  .filter-btn.active { background: var(--emerald); color: #052e16; border-color: #34d399; }
+
+  main { max-width: 1160px; margin: 0 auto 48px; padding: 0 20px; }
+  .catalog-group { margin-top: 28px; }
+  .catalog-group h2 {
+    font-size: 1.12rem; margin: 0 0 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border); color: #e2e8f0;
+  }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+  .tool-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
+  }
+  .tool-card:hover { background: var(--surface-hover); border-color: rgba(56, 189, 248, 0.45); }
+  .pill { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .pill-jp { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+  .pill-global { background: var(--emerald-soft); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+  .tool-card h3 { margin: 10px 0 8px; font-size: 1.15rem; color: #fff; }
+  .tagline { margin: 0 0 12px; font-size: 0.85rem; color: #cbd5e1; }
+  .highlights { margin: 0 0 16px; padding-left: 18px; font-size: 0.8rem; color: var(--muted); }
+  .highlights li { margin-bottom: 4px; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .btn-demo {
+    flex: 1 1 170px; text-align: center; text-decoration: none; font-weight: 800; font-size: 0.85rem;
+    padding: 10px 14px; border-radius: 9px; background: var(--emerald); color: #052e16; border: 1px solid #34d399;
+  }
+  .btn-pro {
+    flex: 1 1 140px; text-align: center; text-decoration: none; font-weight: 700; font-size: 0.84rem;
+    padding: 10px 14px; border-radius: 9px; background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+  }
+  .sub-links { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(148,163,184,0.14); font-size: 0.78rem; color: var(--muted); }
+  .link-sub { color: #93c5fd; text-decoration: none; font-weight: 600; }
+  .link-sub:hover { text-decoration: underline; }
+
+  .channels {
+    margin-top: 38px; padding: 20px; border-radius: 14px; background: rgba(17, 31, 58, 0.65);
+    border: 1px solid var(--border); text-align: center;
+  }
+  .channels h2 { margin: 0 0 12px; font-size: 1rem; color: #e2e8f0; }
+  .channel-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .channel-pill {
+    text-decoration: none; color: #e2e8f0; font-size: 0.82rem; font-weight: 700;
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+  }
+  .channel-pill:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  footer {
+    max-width: 1160px; margin: 0 auto; padding: 0 20px 42px; font-size: 0.76rem; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-dot"></span><span>MG Ventures</span></div>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button id="btnLangJa" type="button">日本語</button>
+    <button id="btnLangEn" type="button">English</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div id="heroPill" class="hero-pill">100% OFFLINE • ZERO CLOUD UPLOADS • ONE-TIME PURCHASE</div>
+  <h1 id="heroTitle">MG Ventures 無料ローカルツール館</h1>
+  <p id="heroSub"></p>
+</section>
+
+<section class="trust-grid">
+  <div class="trust-card"><strong id="trust1Title"></strong><span id="trust1Desc"></span></div>
+  <div class="trust-card"><strong id="trust2Title"></strong><span id="trust2Desc"></span></div>
+  <div class="trust-card"><strong id="trust3Title"></strong><span id="trust3Desc"></span></div>
+</section>
+
+<div class="filter-bar">
+  <button id="btnFilterAll" type="button" class="filter-btn active"></button>
+  <button id="btnFilterAcc" type="button" class="filter-btn"></button>
+  <button id="btnFilterLeg" type="button" class="filter-btn"></button>
+</div>
+
+<main>
+  <div id="catalogSections"></div>
+
+  <section class="channels">
+    <h2 id="channelsTitle"></h2>
+    <div class="channel-row">
+      <a class="channel-pill" href="https://mg-ventures.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH Shop (JP)</a>
+      <a class="channel-pill" href="https://mscassist.gumroad.com/" target="_blank" rel="noopener noreferrer">Gumroad Store (USD)</a>
+      <a class="channel-pill" href="https://qiita.com/mgventures" target="_blank" rel="noopener noreferrer">Qiita Tech Notes (JP)</a>
+      <a class="channel-pill" href="https://zenn.dev/mg_ventures" target="_blank" rel="noopener noreferrer">Zenn Tech Blog (JP)</a>
+      <a class="channel-pill" href="https://note.com/hiroshima1989" target="_blank" rel="noopener noreferrer">note Guides (JP)</a>
+      <a class="channel-pill" href="https://dev.to/mscsupport2026lab" target="_blank" rel="noopener noreferrer">Dev.to Articles (EN)</a>
+      <a class="channel-pill" href="https://mgventures.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode Blog (EN)</a>
+      <a class="channel-pill" href="https://github.com/mscsupport2026-lab" target="_blank" rel="noopener noreferrer">GitHub Demos</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="disclaimerText"></p>
+  <p>© MG Ventures — Privacy-First Offline Digital Utilities</p>
+</footer>
+
+<script>
+(function() {
+  const CATALOG = {"brand":{"name":"MG Ventures","portalUrl":"https://mscsupport2026-lab.github.io/","links":{"booth":"https://mg-ventures.booth.pm/","gumroad":"https://mscassist.gumroad.com/","github":"https://github.com/mscsupport2026-lab","qiita":"https://qiita.com/mgventures","zenn":"https://zenn.dev/mg_ventures","note":"https://note.com/hiroshima1989","devto":"https://dev.to/mscsupport2026lab","hashnode":"https://mgventures.hashnode.dev"}},"products":[{"id":"MG3-A1","market":"jp","category":"accounting","badgeJa":"国内 第1号 • 買い切り ¥3,480","badgeEn":"JP Edition • ¥3,480 One-Time","nameJa":"クリ帳CSV ローカル v1.1","nameEn":"Kuricho CSV Local v1.1 (Japan Tax Edition)","taglineJa":"BOOTH・ココナラ・FANBOX・Gumroad・Patreon・note の売上CSVを完全オフラインで一括統合し、freee・マネーフォワード27列・弥生25列（純Shift-JIS）へ変換。","taglineEn":"Offline creator sales CSV converter for Japan tax filing (BOOTH, Coconala, FANBOX, Gumroad, Patreon -> freee / MoneyForward / Yayoi Shift-JIS).","highlightsJa":["BOOTH 複数商品「1行目問題」＆手数料/BOOST自動分離","ココナラ公式9列＋22%計算・FANBOX合算・TTM外貨円換算","弥生会計25列 純Shift-JIS（外部ライブラリ0）出力"],"highlightsEn":["Fixes BOOTH multi-item order split & fee/BOOST separation","Supports Coconala 22%, FANBOX monthly, & daily TTM FX rates","Exports freee, MoneyForward 27-col, and Yayoi 25-col Shift-JIS"],"demoUrl":"https://mscsupport2026-lab.github.io/kuricho-csv-demo/","proUrl":"https://mg-ventures.booth.pm/items/9233977","proLabelJa":"BOOTH Pro（¥3,480）","proLabelEn":"BOOTH Pro (¥3,480)","liteUrl":"https://mg-ventures.booth.pm/items/9233823","articleUrl":"https://zenn.dev/mg_ventures/articles/a5d0977402ecad","articleLabelJa":"Zenn 技術解説","articleLabelEn":"Zenn Tech Article","noteUrl":"https://note.com/hiroshima1989/n/nfd3756c4473b"},{"id":"MG5-B1","market":"jp","category":"accounting","badgeJa":"国内 第2号 • 買い切り ¥3,980","badgeEn":"JP Edition • ¥3,980 One-Time","nameJa":"明細ローカルCSV","nameEn":"Meisai Local CSV (Japan Bank/Card PDF)","taglineJa":"銀行・クレジットカードのWeb明細PDF（パスワード解除対応）＆明細CSVをクラウドへ上げずに解析。残高1円ズレ自動検知付きで会計3社CSVへ出力。","taglineEn":"Offline Japanese bank & credit card statement PDF/CSV parser with embedded pdf.js + 9 Japanese CMaps and 1-yen running balance verification.","highlightsJa":["Mozilla pdf.js＋日本語CMap 9種内蔵（file://完全オフライン）","昇順・降順を自動判別して全行の残高を1円単位で検算","和暦（令和/R8）正規化＆2行折り返し摘要の自動結合"],"highlightsEn":["Embedded Mozilla pdf.js + 9 Japanese CMaps (zero network)","Auto-detects ascending/descending order for 1-yen balance audit","Normalizes Japanese eras & merges wrapped 2-line descriptions"],"demoUrl":"https://mscsupport2026-lab.github.io/meisai-csv-demo/","proUrl":"https://mg-ventures.booth.pm/items/9258040","proLabelJa":"BOOTH Pro（¥3,980）","proLabelEn":"BOOTH Pro (¥3,980)","liteUrl":"https://mg-ventures.booth.pm/items/9258021","articleUrl":"https://zenn.dev/mg_ventures/articles/9dd55636c9421f","articleLabelJa":"Zenn 技術解説","articleLabelEn":"Zenn Tech Article","noteUrl":"https://note.com/hiroshima1989/n/n4ed5cade0a4d"},{"id":"MG6-C2","market":"jp","category":"legal","badgeJa":"国内 第3号（通年型） • 買い切り ¥3,980","badgeEn":"JP Edition • ¥3,980 One-Time","nameJa":"差分ローカル","nameEn":"Sabun Local (JP Contract Word ↔ PDF Diff)","taglineJa":"社外秘の契約書・規約・見積書（Word .docx / PDF / テキスト混在OK）を外部送信ゼロで精密比較。印刷対応の差分監査HTMLレポート＆チェックリストCSV出力。","taglineEn":"100% offline Word (.docx) vs PDF contract comparison tool tailored for Japanese legal documents with printable Audit HTML & Review CSV.","highlightsJa":["純JS PKZIP解凍で .docx 直読み（削除履歴 <w:del> 自動除外）","Word↔PDFの全角半角・空白ノイズを吸収し金額/期日変更を抽出","そのまま共有・PDF印刷できる差分監査HTML＆チェックリストCSV"],"highlightsEn":["Zero-dependency PKZIP .docx reader (excludes tracked deletions)","Absorbs Word↔PDF spacing/width noise to spot real clause edits","Exports standalone Audit HTML Report & Review Checklist CSV"],"demoUrl":"https://mscsupport2026-lab.github.io/sabun-local-demo/","proUrl":"https://mg-ventures.booth.pm/items/9258937","proLabelJa":"BOOTH Pro（¥3,980）","proLabelEn":"BOOTH Pro (¥3,980)","liteUrl":"https://mg-ventures.booth.pm/items/9258868","articleUrl":"https://zenn.dev/mg_ventures/articles/4853760c4f2352","articleLabelJa":"Zenn 技術解説","articleLabelEn":"Zenn Tech Article","noteUrl":"https://note.com/hiroshima1989/n/n1a66de00a753"},{"id":"MG-T2-01","market":"jp","category":"accounting","badgeJa":"NEW・2026年12月公式実測 • 買い切り ¥980","badgeEn":"JP Edition • ¥980 One-Time","nameJa":"クリエイター8販路 手取り計算＆会計3社CSV 定点ウォッチDB","nameEn":"Creator 8-Platform Take-Home Calculator & JP Accounting CSV Spec DB","taglineJa":"BOOTH・note・ココナラ・FANBOX・Skeb・DLsite・Gumroad・Patreonの2026年12月公式手数料で実質手取りを即比較。freee・MF27列・弥生25列の動作確認済サンプルCSV 5点セット付。","taglineEn":"Verified Dec 2026 creator fee & payout comparison across 8 platforms (BOOTH, note, Coconala, FANBOX, Skeb, DLsite, Gumroad, Patreon) plus verified JP accounting sample CSVs.","highlightsJa":["DLsite階段式卸価格表・note決済後控除・Skeb振込458円まで公式実測反映","Pro版は目標月間手取りからの必要販売件数逆算＆5シナリオCSV出力付","freee 9列・MF27列・弥生25列(純Shift-JIS)動作確認済サンプルCSV 5点同梱"],"highlightsEn":["Verified Dec 2026 rules including DLsite wholesale tiers & Skeb ¥458 payout fee","Pro includes goal take-home reverse solver & 5-scenario CSV export","Bundles 5 verified sample CSVs (freee, MF 27-col, Yayoi 25-col Shift-JIS)"],"demoUrl":"https://mscsupport2026-lab.github.io/fee-watch/","proUrl":"https://mg-ventures.booth.pm/items/9337785","proLabelJa":"BOOTH Pro（¥980）","proLabelEn":"BOOTH Pro (¥980)","liteUrl":"https://mg-ventures.booth.pm/items/9337769","articleUrl":"https://zenn.dev/mg_ventures/articles/c104cf060e328f","articleLabelJa":"Zenn 会計3社CSV仕様比較","articleLabelEn":"Zenn CSV Spec Reference","noteUrl":"https://note.com/hiroshima1989/n/nd403af6a657d"},{"id":"MG-T2-03","market":"jp","category":"accounting","badgeJa":"NEW・2026年12月MF改定反映 • 完全無料","badgeEn":"NEW • DEC 2026 VERIFIED • FREE TOOL","nameJa":"会計ソフト3社「2年目以降＆3年累計」コスト比較シミュレーター","nameEn":"JP Accounting 3-Vendor Multi-Year Cost Watch","taglineJa":"freee・マネーフォワード（2026年12月改定）・弥生の全10プランを2年目以降・3年〜5年累計税込で即試算。インボイス有無・初年度無料・最安プランCSV取込可否まで一次確認済。","taglineEn":"Verified Dec 2026 multi-year tax-included cost comparator for freee, MoneyForward (post-Dec 2026 price update), and Yayoi online across all 10 individual plans.","highlightsJa":["マネーフォワード2026年12月改定＆弥生セルフ/ベーシック初年度0円を一次反映","インボイス登録済の3年累計で弥生セルフ＋買切CSVはMF/freee比4.5〜4.9万円節約","3社とも最安プランで仕訳CSV取込可を確認済・外部通信ゼロCSP単一HTML"],"highlightsEn":["Reflects MoneyForward Dec 2026 pricing update & Yayoi first-year free promo","Compares 1–5 year tax-included totals for invoice-registered vs. tax-exempt users","Verified CSV import eligibility across all entry plans; zero-network CSP HTML"],"demoUrl":"https://mscsupport2026-lab.github.io/accounting-cost-watch/","proUrl":"https://mg-ventures.booth.pm/items/9233977","proLabelJa":"併用最安：クリ帳CSV Pro（¥3,480）","proLabelEn":"Pair w/ Kuricho CSV Pro (¥3,480)","liteUrl":"","articleUrl":"https://zenn.dev/mg_ventures/articles/c104cf060e328f","articleLabelJa":"Zenn 会計3社CSV仕様比較","articleLabelEn":"Zenn CSV Spec Reference","noteUrl":"https://note.com/hiroshima1989/n/ndd0cf6017161"},{"id":"MG-T2-05","market":"jp","category":"accounting","badgeJa":"NEW・STORES 2027年2月値上げ対応 • 完全無料","badgeEn":"NEW • JP EC 5-PLATFORM WATCH • FREE","nameJa":"国内EC5社「月商別・手取り＆損益分岐」シミュレーター","nameEn":"JP EC 5-Platform Break-Even Watch (BASE / STORES / Shopify / BOOTH / note)","taglineJa":"BASE・STORES（2026/12フリー+40円＆2027/2スタンダード値上げ+50〜75%）・Shopify・BOOTH・noteの固定費込み実質手取りと月商別1位を外部通信ゼロで即試算。","taglineEn":"Compare monthly fixed fees, payment rates, and payout fees across BASE, STORES (incl. Feb 2027 +50–75% price hike), Shopify JP, BOOTH, and note 100% offline.","highlightsJa":["STORES 2027年2月値上げ（年4,950円／月6,930円）前後の比較トグル搭載","月商15万〜190万円帯でShopify Basicが改定後STORESを全項目逆転する差を可視化","月商5万〜250万円の最適サービス自動マップ付・外部通信ゼロCSP単一HTML"],"highlightsEn":["Toggle STORES Feb 2027 price hike (¥4,950 annual / ¥6,930 monthly) vs. current rates","Shows Shopify Basic overtaking post-hike STORES across ¥150k–¥1.9M/mo tiers","Automatic revenue-tier winner map; zero external requests (CSP locked)"],"demoUrl":"https://mscsupport2026-lab.github.io/ec-fee-watch/","proUrl":"https://mg-ventures.booth.pm/items/9337785","proLabelJa":"8販路＆CSV完全パック（¥980）","proLabelEn":"8-Platform & CSV Pack (¥980)","liteUrl":"","articleUrl":"https://mscsupport2026-lab.github.io/fee-watch/","articleLabelJa":"クリエイター8販路手取りDB","articleLabelEn":"Creator 8-Platform Watch","noteUrl":"https://note.com/hiroshima1989/n/nd403af6a657d"},{"id":"MG6-C2-EN","market":"global","category":"legal","badgeJa":"海外英語版 • 買い切り $39","badgeEn":"GLOBAL • $39 ONE-TIME","nameJa":"DiffLocal Pro（海外英語版）","nameEn":"DiffLocal Pro — Offline Word (.docx) & PDF Diff","taglineJa":"英語圏のNDA・MSA・コンサル契約書に特化した完全オフライン Word↔PDF 比較ツール。PDF合字（fi/fl）・スマートクォート正規化＆監査HTML/CSV出力。","taglineEn":"Compare confidential NDAs, MSAs, and client contracts across Word (.docx), PDF, and text 100% locally. No cloud uploads, no $180+/yr subscriptions.","highlightsJa":["英語PDFの単語連結バグを防ぐ座標ギャップ補完＋合字/記号正規化","Word変更履歴（<w:del>）除外＆大文字小文字無視オプション","英語Audit HTMLレポート（PDF印刷対応）＆Review Checklist CSV"],"highlightsEn":["Pure-JS .docx parser (excludes <w:del>) + embedded Mozilla PDF.js","Smart typography normalization (curly quotes, em-dashes, fi/fl ligatures)","1-click Printable Audit HTML Report & Excel/Sheets Checklist CSV"],"demoUrl":"https://mscsupport2026-lab.github.io/difflocal-demo/","proUrl":"https://mscassist.gumroad.com/l/difflocal-pro","proLabelJa":"Gumroad Pro（$39）","proLabelEn":"Get Pro on Gumroad ($39)","liteUrl":"https://mscassist.gumroad.com/l/difflocal-lite","articleUrl":"https://dev.to/mscsupport2026lab/how-i-built-a-100-offline-word-docx-vs-pdf-contract-diff-tool-in-a-single-html-file-3fbk","articleLabelJa":"Dev.to 英語記事","articleLabelEn":"Read Dev.to Deep-Dive","noteUrl":""},{"id":"MG3-A1-EN","market":"global","category":"accounting","badgeJa":"海外英語版 • 買い切り $29","badgeEn":"GLOBAL • $29 ONE-TIME","nameJa":"CreatorCSV Local Pro（海外英語版）","nameEn":"CreatorCSV Local Pro — Multi-Platform Sales CSV","taglineJa":"Gumroad・Patreon・Stripe・Etsy＋汎用カスタム列を完全オフラインで集計し、QuickBooks Online・Xero・Wave CSVへ一括出力。","taglineEn":"Reconcile Gumroad, Patreon, Stripe (auto-excludes bank payouts), Etsy & custom CSVs offline with historical FX and export to QuickBooks, Xero & Wave.","highlightsJa":["Stripe の銀行出金（payout）二重計上を自動除外＋Gumroad返金検知","6通貨（USD/EUR/GBP/CAD/AUD/JPY）日付別FX＆直近営業日補完","QuickBooks / Xero / Wave / CPA向け統合台帳CSVワンクリック出力"],"highlightsEn":["Auto-excludes Stripe bank payout rows & flags Gumroad Refunded=true","Multi-currency historical FX with previous-business-day fallback","1-click exports for QuickBooks Online, Xero, Wave & Unified Ledger"],"demoUrl":"https://mscsupport2026-lab.github.io/creator-csv-demo/","proUrl":"https://mscassist.gumroad.com/l/ubtuhq","proLabelJa":"Gumroad Pro（$29）","proLabelEn":"Get Pro on Gumroad ($29)","liteUrl":"https://mscassist.gumroad.com/l/creatorcsv-lite","articleUrl":"https://dev.to/mscsupport2026lab/stop-paying-20mo-to-clean-sales-csvs-building-a-csp-locked-offline-converter-for-gumroad-stripe-4jee","articleLabelJa":"Dev.to 英語記事","articleLabelEn":"Read Dev.to Deep-Dive","noteUrl":""},{"id":"MG-T2-02","market":"global","category":"accounting","badgeJa":"NEW・海外英語版 • 買い切り $19","badgeEn":"NEW • DEC 2026 VERIFIED • $19 ONE-TIME","nameJa":"Global Creator & MoR Fee Watch DB（Lemon Squeezy 終了対応）","nameEn":"Global Creator & MoR Fee Watch DB — Lemon Squeezy Sunset Edition","taglineJa":"Lemon Squeezy 2027年3月終了を受け、Paddle・Stripe MoR・Gumroad・Ko-fi・Patreon・Substack・Etsyの公式手数料と$14.29損益分岐点を完全オフライン比較。","taglineEn":"Verified Dec 2026 offline calculator comparing Paddle (MoR), Stripe Managed Payments (MoR), Lemon Squeezy (Sunsetting Mar 2027), Gumroad, Ko-fi, Patreon, Substack & Etsy + 5 bookkeeping & migration CSVs.","highlightsJa":["Paddle vs Stripe Managed Payments の厳密損益分岐点（$14.29/件）を自動判定","Pro版は目標月間手取り逆算＆6シナリオ比較CSV出力＋構造化JSON同梱","QuickBooks/Xero/Wave/Stripe重複防止＆LS移行16項目チェックリストCSV付"],"highlightsEn":["Live $14.29/order break-even verdict: Paddle vs. Stripe Managed Payments (MoR)","Pro includes Target-Net Reverse Solver, 6-scenario CSV export & JSON datasets","5 verified CSVs: QuickBooks, Xero, Wave, Stripe dedup & 16-step LS migration checklist"],"demoUrl":"https://mscsupport2026-lab.github.io/fee-watch-en/","proUrl":"https://mscassist.gumroad.com/l/global-fee-watch-pro","proLabelJa":"Gumroad Pro（$19）","proLabelEn":"Get Pro on Gumroad ($19)","liteUrl":"https://mscassist.gumroad.com/l/global-fee-watch-lite","articleUrl":"https://dev.to/mscsupport2026lab/lemon-squeezy-is-sunsetting-mar-2027-paddle-vs-stripe-managed-payments-vs-gumroad-verified-4ejm","articleLabelJa":"Dev.to 英語記事（LS終了＆損益分岐）","articleLabelEn":"Read Dev.to Deep-Dive","noteUrl":""},{"id":"MG-T2-04","market":"global","category":"accounting","badgeJa":"NEW・海外英語版（US実測） • 完全無料","badgeEn":"NEW • DEC 2026 US PRICING • FREE TOOL","nameJa":"海外会計ソフト4社「3年累計USD」コスト比較シミュレーター","nameEn":"Freelancer Bookkeeping 3-Year True Cost Watch (US)","taglineJa":"QuickBooks Online・Xero・Wave・FreshBooksの2026年12月米国公式料金を一次実測。最初の3ヶ月50〜80%OFF終了後の定価ジャンプと3年累計USDを完全オフライン試算。","taglineEn":"Skip the 3-month 50%–80% intro teaser trap. Compare real post-promo 3-to-5 year USD totals across 13 US plans (QBO, Xero, Wave, FreshBooks) with verified CSV import eligibility.","highlightsJa":["3ヶ月50〜80%割引後の通常定価ジャンプ（3年$1,311〜$1,982）を自動計算","Wave Starter（$0・手動CSV取込可）＋CreatorCSV Pro（$29）で最大$1,953節約","全13プランのCSV取込可否・請求書/顧客上限を一次確認済・CSP外部通信ゼロ"],"highlightsEn":["Models the 3-month intro promo cliff vs. real Year 2+ renewals ($1,311–$1,982 / 3 yrs)","Benchmarks Wave Starter ($0 + manual CSV) + $29 one-time tool against cloud suites","Verified CSV import eligibility across all 13 US plans; 100% offline CSP HTML"],"demoUrl":"https://mscsupport2026-lab.github.io/bookkeeping-cost-watch/","proUrl":"https://mscassist.gumroad.com/l/ubtuhq","proLabelJa":"併用最安：CreatorCSV Pro（$29）","proLabelEn":"Pair w/ CreatorCSV Pro ($29)","liteUrl":"","articleUrl":"https://dev.to/mscsupport2026lab/stop-paying-20mo-to-clean-sales-csvs-building-a-csp-locked-offline-converter-for-gumroad-stripe-4jee","articleLabelJa":"Dev.to 英語CSVガイド","articleLabelEn":"Read Dev.to CSV Guide","noteUrl":""}]};
+// Client-side UI controller for MG Ventures Offline Local Tools Hub (zero external requests)
+
+  const state = {
+    lang: "ja",
+    category: "all",
+  };
+
+  const I18N = {
+    ja: {
+      heroPill: "100% OFFLINE • ZERO CLOUD UPLOADS • ONE-TIME PURCHASE",
+      heroTitle: "MG Ventures 無料ローカルツール館",
+      heroSub:
+        "売上CSV・銀行明細PDF・機密契約書を「クラウドに一切上げず」ブラウザだけで完結処理。すべてのツールを今すぐ登録不要・1クリックでお試しいただけます。",
+      trust1Title: "外部送信ゼロを技術強制",
+      trust1Desc: "全ツールに Content-Security-Policy (connect-src 'none') を実装。機内モードでも同じように動作します。",
+      trust2Title: "月額サブスクなし・買い切り",
+      trust2Desc: "必要なときだけ手元の単一HTMLファイルを開いて永続利用。アカウント登録もAPI連携も不要です。",
+      trust3Title: "無料1クリック体験デモ",
+      trust3Desc: "購入前にそのままブラウザ上でサンプルデータまたはお手元のファイルを使って動作検証できます。",
+      filterAllPrefix: "すべて表示（",
+      filterAllSuffix: "ツール）",
+      filterAccountingPrefix: "確定申告・経理CSV（",
+      filterAccountingSuffix: "）",
+      filterLegalPrefix: "契約書・文書比較（",
+      filterLegalSuffix: "）",
+      secJpTitle: "日本語版ローカルツール（確定申告・契約書実務）",
+      secGlobalTitle: "Global English Editions（USD / QuickBooks・Xero・Contracts）",
+      btnDemo: "1クリック無料デモを開く →",
+      btnLite: "無料HTML版 Lite (¥0)",
+      btnLiteGlobal: "無料HTML版 Lite ($0+)",
+      btnNote: "note 解説",
+      channelsTitle: "公式チャネル・技術ブログ",
+      disclaimer:
+        "【プライバシー保証・免責】本ポータルおよび各ツールは外部トラッカー・外部サーバー通信を行いません。各ツールはデータ変換・検算・テキスト差分抽出を補助するソフトウェアであり、税務相談・法的助言の代行を行うものではありません。PDF解析機能には Mozilla PDF.js（Apache License 2.0）をローカル内蔵しています。",
+    },
+    en: {
+      heroPill: "100% OFFLINE • ZERO CLOUD UPLOADS • ONE-TIME PURCHASE",
+      heroTitle: "MG Ventures — Offline Local Tools Hub",
+      heroSub:
+        "Privacy-first, single-file HTML utilities for creators, freelancers, and legal ops. Test every tool right in your browser with zero signups and zero cloud uploads.",
+      trust1Title: "CSP-Locked Zero Uploads",
+      trust1Desc: "Every tool enforces Content-Security-Policy (connect-src 'none') and runs identically in airplane mode.",
+      trust2Title: "One-Time Purchase Forever",
+      trust2Desc: "No recurring SaaS subscriptions, no accounts, and no broken API keys. Just one portable local .html file.",
+      trust3Title: "Try Free in 1 Click",
+      trust3Desc: "Run live browser-local demos with sample contracts & sales CSVs—or test your own files before buying.",
+      filterAllPrefix: "All Tools (",
+      filterAllSuffix: ")",
+      filterAccountingPrefix: "Accounting & Sales CSV (",
+      filterAccountingSuffix: ")",
+      filterLegalPrefix: "Contract & PDF Diff (",
+      filterLegalSuffix: ")",
+      secJpTitle: "Japanese Editions (freee / MoneyForward / Yayoi / JP Contracts)",
+      secGlobalTitle: "Global English Editions (USD / QuickBooks / Xero / Contracts)",
+      btnDemo: "Open Free 1-Click Demo →",
+      btnLite: "Free Offline Lite (¥0)",
+      btnLiteGlobal: "Free Offline Lite ($0+)",
+      btnNote: "Guide (JP)",
+      channelsTitle: "Official Channels & Engineering Notes",
+      disclaimer:
+        "Privacy & Disclaimer: This hub and all listed tools load zero external trackers or remote APIs. Our tools are strictly local data-formatting and text-comparison utilities and do not provide tax, accounting, or legal advice. PDF-enabled editions bundle Mozilla PDF.js under Apache License 2.0.",
+    },
+  };
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function detectInitialLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("lang") || "").toLowerCase();
+      if (q === "en" || q === "ja") return q;
+    } catch (e) {}
+    const nav = String((navigator && (navigator.language || navigator.userLanguage)) || "en").toLowerCase();
+    return nav.startsWith("ja") ? "ja" : "en";
+  }
+
+  function renderCard(item, lang, t) {
+    const isJa = lang === "ja";
+    const badge = isJa ? item.badgeJa : item.badgeEn;
+    const name = isJa ? item.nameJa : item.nameEn;
+    const tagline = isJa ? item.taglineJa : item.taglineEn;
+    const highlights = isJa ? item.highlightsJa : item.highlightsEn;
+    const proLabel = isJa ? item.proLabelJa : item.proLabelEn;
+    const articleLabel = isJa ? item.articleLabelJa : item.articleLabelEn;
+
+    const liHtml = highlights.map((h) => "<li>" + esc(h) + "</li>").join("");
+    const extraLinks = [];
+    if (item.liteUrl) {
+      const liteLabel = item.market === "global" ? t.btnLiteGlobal : t.btnLite;
+      extraLinks.push('<a class="link-sub" href="' + esc(item.liteUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(liteLabel) + "</a>");
+    }
+    if (item.articleUrl) {
+      extraLinks.push('<a class="link-sub" href="' + esc(item.articleUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(articleLabel) + "</a>");
+    }
+    if (item.noteUrl && item.noteUrl !== item.articleUrl) {
+      extraLinks.push('<a class="link-sub" href="' + esc(item.noteUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t.btnNote) + "</a>");
+    }
+
+    return (
+      '<article class="tool-card">' +
+      '  <div class="card-top"><span class="pill ' + (item.market === "global" ? "pill-global" : "pill-jp") + '">' + esc(badge) + "</span></div>" +
+      "  <h3>" + esc(name) + "</h3>" +
+      '  <p class="tagline">' + esc(tagline) + "</p>" +
+      '  <ul class="highlights">' + liHtml + "</ul>" +
+      '  <div class="card-actions">' +
+      '    <a class="btn-demo" href="' + esc(item.demoUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(t.btnDemo) + "</a>" +
+      '    <a class="btn-pro" href="' + esc(item.proUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(proLabel) + "</a>" +
+      "  </div>" +
+      (extraLinks.length > 0 ? '  <div class="sub-links">' + extraLinks.join(" · ") + "</div>" : "") +
+      "</article>"
+    );
+  }
+
+  function render() {
+    const lang = state.lang;
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+
+    document.getElementById("heroPill").textContent = t.heroPill;
+    document.getElementById("heroTitle").textContent = t.heroTitle;
+    document.getElementById("heroSub").textContent = t.heroSub;
+    document.getElementById("trust1Title").textContent = t.trust1Title;
+    document.getElementById("trust1Desc").textContent = t.trust1Desc;
+    document.getElementById("trust2Title").textContent = t.trust2Title;
+    document.getElementById("trust2Desc").textContent = t.trust2Desc;
+    document.getElementById("trust3Title").textContent = t.trust3Title;
+    document.getElementById("trust3Desc").textContent = t.trust3Desc;
+    const totalCount = CATALOG.products.length;
+    const accCount = CATALOG.products.filter((p) => p.category === "accounting").length;
+    const legCount = CATALOG.products.filter((p) => p.category === "legal").length;
+    document.getElementById("btnFilterAll").textContent = t.filterAllPrefix + totalCount + t.filterAllSuffix;
+    document.getElementById("btnFilterAcc").textContent = t.filterAccountingPrefix + accCount + t.filterAccountingSuffix;
+    document.getElementById("btnFilterLeg").textContent = t.filterLegalPrefix + legCount + t.filterLegalSuffix;
+    document.getElementById("channelsTitle").textContent = t.channelsTitle;
+    document.getElementById("disclaimerText").textContent = t.disclaimer;
+
+    document.getElementById("btnLangJa").classList.toggle("active", lang === "ja");
+    document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
+    document.getElementById("btnFilterAll").classList.toggle("active", state.category === "all");
+    document.getElementById("btnFilterAcc").classList.toggle("active", state.category === "accounting");
+    document.getElementById("btnFilterLeg").classList.toggle("active", state.category === "legal");
+
+    const filtered = CATALOG.products.filter(
+      (p) => state.category === "all" || p.category === state.category
+    );
+    const jpItems = filtered.filter((p) => p.market === "jp");
+    const globalItems = filtered.filter((p) => p.market === "global");
+
+    // Put the visitor's primary market section first
+    const sections =
+      lang === "en"
+        ? [
+            { title: t.secGlobalTitle, items: globalItems },
+            { title: t.secJpTitle, items: jpItems },
+          ]
+        : [
+            { title: t.secJpTitle, items: jpItems },
+            { title: t.secGlobalTitle, items: globalItems },
+          ];
+
+    const container = document.getElementById("catalogSections");
+    container.innerHTML = sections
+      .filter((s) => s.items.length > 0)
+      .map(
+        (s) =>
+          '<section class="catalog-group">' +
+          "  <h2>" + esc(s.title) + "</h2>" +
+          '  <div class="cards-grid">' + s.items.map((it) => renderCard(it, lang, t)).join("") + "</div>" +
+          "</section>"
+      )
+      .join("");
+  }
+
+  document.getElementById("btnLangJa").addEventListener("click", () => { state.lang = "ja"; render(); });
+  document.getElementById("btnLangEn").addEventListener("click", () => { state.lang = "en"; render(); });
+  document.getElementById("btnFilterAll").addEventListener("click", () => { state.category = "all"; render(); });
+  document.getElementById("btnFilterAcc").addEventListener("click", () => { state.category = "accounting"; render(); });
+  document.getElementById("btnFilterLeg").addEventListener("click", () => { state.category = "legal"; render(); });
+
+  state.lang = detectInitialLang();
+  render();
+
+})();
+</script>
+</body>
+</html>
