@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>【2026-12最新・MF改定反映】freee・マネーフォワード・弥生「2年目以降＆3年累計」コスト比較シミュレーター</title>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#1d4ed8; --ok:#047857; --danger:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:22px 24px; border-radius:14px; margin-bottom:14px; }
+  header h1 { margin:0 0 6px; font-size:1.12rem; line-height:1.35; letter-spacing:-0.01em; }
+  header p { margin:0; font-size:0.88rem; opacity:0.92; }
+  .banner-ok { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:10px 14px; border-radius:10px; margin-bottom:14px; font-size:0.88rem; }
+  .banner-warn { background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:10px 14px; border-radius:10px; margin-bottom:14px; font-size:0.88rem; }
+  .alert-mf { background:#eff6ff; border-left:4px solid var(--brand); color:#1e3a8a; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:0.88rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:10px; }
+  .controls label { display:block; font-size:0.78rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
+  .controls select { width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.92rem; background:#fff; }
+  .toggles { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:10px; font-size:0.86rem; font-weight:600; }
+  .summary { font-size:0.92rem; font-weight:800; color:var(--brand); margin:8px 0 12px; }
+  table { width:100%; border-collapse:collapse; font-size:0.86rem; }
+  th, td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
+  td:last-child { white-space:nowrap; }
+  th { background:#f1f5f9; font-size:0.78rem; color:#334155; white-space:nowrap; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .total { color:var(--ok); }
+  .muted { color:var(--muted); }
+  .sub { font-size:0.76rem; color:var(--muted); margin-top:2px; }
+  .row-ineligible { opacity:0.55; background:#fef2f2; }
+  .badge-ok { display:inline-block; background:#dcfce7; color:#166534; font-size:0.72rem; padding:1px 7px; border-radius:999px; font-weight:700; margin-bottom:2px; }
+  .badge-danger { display:inline-block; background:#fee2e2; color:#991b1b; font-size:0.72rem; padding:1px 7px; border-radius:999px; font-weight:700; margin-bottom:2px; }
+  .badge-muted { display:inline-block; background:#f1f5f9; color:#475569; font-size:0.72rem; padding:1px 7px; border-radius:999px; font-weight:700; margin-bottom:2px; }
+  .badge-warn { display:inline-block; background:#fef3c7; color:#92400e; font-size:0.72rem; padding:1px 7px; border-radius:999px; font-weight:700; }
+  .combo-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:16px; margin-top:16px; }
+  .combo-box h2 { margin:0 0 8px; font-size:1rem; color:#065f46; }
+  .combo-links { display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; }
+  .combo-links a { color:var(--brand); font-weight:700; text-decoration:none; font-size:0.86rem; }
+  .fair-note { font-size:0.8rem; color:#334155; margin-top:8px; }
+  footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); font-size:0.78rem; color:var(--muted); }
+  footer a { color:var(--brand); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>【2026-12最新・MF改定反映】freee・マネーフォワード・弥生「2年目以降＆3年累計」コスト比較シミュレーター</h1>
+    <p>「初年度だけ安い」に惑わされない。個人事業主・ひとり社長向けに3社10プランの2年目以降年額と3年〜5年累計税込コストを完全オフラインで即試算。</p>
+  </header>
+  <div class="banner-ok">✅ <strong>2026年12月 公式料金ページ一次検証済み</strong>（最終確認日：2026-12-10 ／ マネーフォワード12月改定反映済 ／ 外部通信ゼロ CSP 適用）</div>
+  <div class="alert-mf">📢 <strong>2026年12月 注目ポイント：</strong>マネーフォワード クラウド確定申告は2026年12月に料金改定済み（旧料金のままの比較記事に注意）。またインボイス対応時は弥生（全プラン機能共通）と他2社上位プランで年間1.2万円以上の差が開きます。</div>
+
+  <div class="card">
+    <div class="controls">
+      <div>
+        <label for="selTaxMode">課税区分（インボイス登録）</label>
+        <select id="selTaxMode">
+          <option value="taxable" selected>課税事業者（インボイス登録済）</option>
+          <option value="exempt">免税事業者（インボイス未登録）</option>
+        </select>
+      </div>
+      <div>
+        <label for="selYears">利用予定年数（2年目以降込み）</label>
+        <select id="selYears">
+          <option value="1">1年間</option>
+          <option value="2">2年間</option>
+          <option value="3" selected>3年間（おすすめ比較）</option>
+          <option value="5">5年間</option>
+        </select>
+      </div>
+      <div>
+        <label for="selBilling">支払いサイクル</label>
+        <select id="selBilling">
+          <option value="annual" selected>年払い（最安）</option>
+          <option value="monthly">月払い（非対応プランは年払い表示）</option>
+        </select>
+      </div>
+      <div>
+        <label for="selTool">併用買い切りローカルツール</label>
+        <select id="selTool">
+          <option value="3480" selected>クリ帳CSV Pro（¥3,480）</option>
+          <option value="3980">明細ローカルCSV Pro（¥3,980）</option>
+          <option value="980">8販路＆CSVパック（¥980）</option>
+        </select>
+      </div>
+    </div>
+    <div class="toggles">
+      <label><input id="chkEligibleOnly" type="checkbox" checked> 課税区分に適合するプランのみ表示</label>
+      <label><input id="chkPromo" type="checkbox" checked> 初年度キャンペーン割引を反映（確認済プラン）</label>
+    </div>
+    <div id="summaryLine" class="summary"></div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">順位</th>
+            <th>ソフト・プラン名</th>
+            <th>インボイス／CSV</th>
+            <th class="num">1年目（税込）</th>
+            <th class="num">2年目以降（税込）</th>
+            <th class="num">選択期間累計（税込）</th>
+            <th class="num">最安との差</th>
+            <th>公式出典</th>
+          </tr>
+        </thead>
+        <tbody id="planBody"></tbody>
+      </table>
+    </div>
+
+    <div class="combo-box">
+      <h2>💡 固定費ミニマム比較：最安プラン ＋ 買い切りオフラインCSVツール</h2>
+      <div id="comboVerdict"></div>
+      <div class="fair-note">※客観メモ：銀行・カードの自動連携UIや電話サポートの手厚さを重視する場合は freee スタンダードや MF パーソナル／弥生ベーシックが快適です。一方「毎年の固定費を抑えつつ、BOOTH・note・銀行明細PDFだけ手元で安全に会計3社CSVへ整形したい」場合は、最安プラン＋買い切りツール併用が3年間で大きな差になります。</div>
+      <div class="combo-links">
+        <a href="https://mscsupport2026-lab.github.io/kuricho-csv-demo/" target="_blank" rel="noopener noreferrer">▶ 売上CSV→会計3社CSV（クリ帳CSV 無料デモ）</a>
+        <a href="https://mscsupport2026-lab.github.io/meisai-csv-demo/" target="_blank" rel="noopener noreferrer">▶ 明細PDF→残高1円検算CSV（明細ローカルCSV 無料デモ）</a>
+        <a href="https://mscsupport2026-lab.github.io/fee-watch/" target="_blank" rel="noopener noreferrer">▶ クリエイター8販路 手取りシミュレーター</a>
+        <a href="https://zenn.dev/mg_ventures/articles/c104cf060e328f" target="_blank" rel="noopener noreferrer">▶ 会計3社インポートCSV完全比較（Zenn）</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 10px;font-size:1.05rem;">料金改定・確認ログ（定点ウォッチ履歴）</h2>
+    <table>
+      <thead><tr><th>日付</th><th>対象</th><th>確認内容</th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div>※本ページは各社公式料金ページの税抜表示（Web版個人事業主向け・2026年12月確認）に消費税10%を加算した試算リファレンスです。スマホアプリ内課金やキャンペーン適用条件（自動更新登録等）は異なるため、契約前には必ず各社公式サイトの最新規約をご確認ください。個別の税務相談は行いません。</div>
+    <div style="margin-top:6px;">
+      MG Ventures：<a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer">無料ローカルツール館（全8ツール）</a> ／
+      <a href="https://mg-ventures.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH ショップ</a> ／
+      <a href="https://note.com/hiroshima1989/n/nd403af6a657d" target="_blank" rel="noopener noreferrer">note 8販路手取り＆CSV完全ガイド</a>
+    </div>
+  </footer>
+</div>
+<script>
+(function() {
+  "use strict";
+  const PAYLOAD = {"version":"1.0.0","allVerified":true,"data":{"schemaVersion":"1.1.0","edition":"2026-12","taxRatePercent":10,"dataStatus":"VERIFIED","lastVerifiedAt":"2026-12-10","notes":"2026-12-10 一次公式確認完了（全社税抜公式料金ページ＆公式ヘルプ確認済）。マネーフォワード クラウド確定申告は2026年12月1日料金改定反映済。freeeはWeb版個人事業主向け公式料金ページ基準（2024年12月改定後の現行料金）。やよいの青色申告 オンラインは初年度キャンペーン（セルフ・ベーシック0円／トータル半額19,800円）＋2年目以降通常年額を反映。税込金額は税抜×1.10で決定論的計算。","vendors":{"freee":{"name":"freee 会計（個人）","sourceUrl":"https://www.freee.co.jp/personal-business/accounting/pricing/","verified":true},"moneyforward":{"name":"マネーフォワード クラウド確定申告","sourceUrl":"https://biz.moneyforward.com/price/individual/","verified":true},"yayoi":{"name":"やよいの青色申告 オンライン","sourceUrl":"https://www.yayoi-kk.co.jp/shinkoku/aoiroshinkoku/","verified":true}},"plans":[{"id":"freee_starter","vendorId":"freee","vendorName":"freee 会計","planName":"スターター","annualExTaxJpy":11760,"monthlyExTaxJpy":1780,"firstYearPromoAnnualExTaxJpy":null,"firstYearPromoNote":"通常年額（初年度無料なし）","supportsInvoiceAndConsumptionTax":false,"csvImportSupported":"YES","supportLevel":"チャット・メール","limitsNote":"消費税申告・インボイス非対応（免税事業者向け）。取引/仕訳CSV取込可（回数制限なし）、ファイルボックスは月5枚まで。Web版月払いは1,780円+税。"},{"id":"freee_standard","vendorId":"freee","vendorName":"freee 会計","planName":"スタンダード","annualExTaxJpy":23760,"monthlyExTaxJpy":2980,"firstYearPromoAnnualExTaxJpy":null,"firstYearPromoNote":"通常年額","supportsInvoiceAndConsumptionTax":true,"csvImportSupported":"YES","supportLevel":"チャット・メール","limitsNote":"消費税申告・インボイス対応、ファイル保存無制限、CSV取込可。Web版月払い2,980円+税（年払いなら年間約1.3万円お得）。"},{"id":"freee_premium","vendorId":"freee","vendorName":"freee 会計","planName":"プレミアム","annualExTaxJpy":39800,"monthlyExTaxJpy":null,"firstYearPromoAnnualExTaxJpy":null,"firstYearPromoNote":"年払いのみ","supportsInvoiceAndConsumptionTax":true,"csvImportSupported":"YES","supportLevel":"電話サポート＋税務調査サポート補償等","limitsNote":"年払い専用プラン。消費税申告・インボイス対応、CSV取込可、手厚いサポート付き。"},{"id":"freee_omakase","vendorId":"freee","vendorName":"freee 会計","planName":"入力おまかせ","annualExTaxJpy":49800,"monthlyExTaxJpy":null,"firstYearPromoAnnualExTaxJpy":null,"firstYearPromoNote":"年払いのみ","supportsInvoiceAndConsumptionTax":true,"csvImportSupported":"YES","supportLevel":"入力代行・プレミアム相当サポート","limitsNote":"年払い専用。領収書入力等の手間を減らしたい方向け最上位プラン（CSV取込可）。"},{"id":"mf_personal_mini","vendorId":"moneyforward","vendorName":"マネーフォワード","planName":"パーソナルミニ（2026年12月改定）","annualExTaxJpy":10800,"monthlyExTaxJpy":1680,"firstYearPromoAnnualExTaxJpy":null,"firstYearPromoNote":"2026年12月1日改定後の通常料金","supportsInvoiceAndConsumptionTax":false,"csvImportSupported":"YES","supportLevel":"チャット・メール","limitsNote":"消費税・インボイス非対応（免税向け）。仕訳CSV取込可（1ファイル10,000行・年10万件まで）、AI-OCRは月15枚まで。月払い1,680円+税。"},{"id":"mf_personal","vendorId":"moneyforward","vendorName":"マネーフォワード","planName":"パーソナル（2026年12月改定）","annualExTaxJpy":22560,"monthlyExTaxJpy":2880,"firstYearPromoAnnualExTaxJpy":null,"firstYearPromoNote":"2026年12月1日改定後の通常料金","supportsInvoiceAndConsumptionTax":true,"csvImportSupported":"YES","supportLevel":"チャット・メール","limitsNote":"消費税申告・インボイス対応、AI-OCR無制限、仕訳CSV取込可。2026年12月1日改定後の最新料金（月払い2,880円+税）。"},{"id":"mf_personal_plus","vendorId":"moneyforward","vendorName":"マネーフォワード","planName":"パーソナルプラス（2026年12月改定）","annualExTaxJpy":38160,"monthlyExTaxJpy":null,"firstYearPromoAnnualExTaxJpy":null,"firstYearPromoNote":"2026年12月1日改定後の年払い専用料金","supportsInvoiceAndConsumptionTax":true,"csvImportSupported":"YES","supportLevel":"電話サポート付","limitsNote":"年払い専用・電話サポート付きの最上位個人プラン（仕訳CSV取込可・2026年12月改定反映済）。"},{"id":"yayoi_self","vendorId":"yayoi","vendorName":"弥生（青色オンライン）","planName":"セルフプラン","annualExTaxJpy":11800,"monthlyExTaxJpy":null,"firstYearPromoAnnualExTaxJpy":0,"firstYearPromoNote":"初年度無料キャンペーン対象（自動更新登録必須）／2年目以降11,800円+税","supportsInvoiceAndConsumptionTax":true,"csvImportSupported":"YES","supportLevel":"Web FAQのみ（電話・チャットなし）","limitsNote":"全プラン機能共通（消費税申告・インボイス・仕訳CSV取込すべて最安プランで利用可）。プラン差はサポートのみ。"},{"id":"yayoi_basic","vendorId":"yayoi","vendorName":"弥生（青色オンライン）","planName":"ベーシックプラン","annualExTaxJpy":22800,"monthlyExTaxJpy":null,"firstYearPromoAnnualExTaxJpy":0,"firstYearPromoNote":"初年度無料キャンペーン対象（自動更新登録必須）／2年目以降22,800円+税","supportsInvoiceAndConsumptionTax":true,"csvImportSupported":"YES","supportLevel":"電話（契約期間中10回）・メール・チャット（操作質問）","limitsNote":"機能はセルフと同一。ベーシックも初年度0円対象だが、2年目以降は年25,080円（税込）に自動更新される点に注意。"},{"id":"yayoi_total","vendorId":"yayoi","vendorName":"弥生（青色オンライン）","planName":"トータルプラン","annualExTaxJpy":39600,"monthlyExTaxJpy":null,"firstYearPromoAnnualExTaxJpy":19800,"firstYearPromoNote":"初年度半額19,800円+税キャンペーン対象／2年目以降39,600円+税","supportsInvoiceAndConsumptionTax":true,"csvImportSupported":"YES","supportLevel":"電話・メール・チャット（仕訳・経理業務相談も回数無制限）","limitsNote":"機能はセルフと同一。日々の仕訳・確定申告の業務相談まで専門家に質問したい方向けの最上位サポート。"}],"changeLog":[{"date":"2024-12-02","vendor":"freee 会計","summary":"個人事業主向けスターター月払いを1,480円→1,780円（税抜）へ改定（年払い11,760円・スタンダード年23,760円/月2,980円）。"},{"date":"2026-12-01","vendor":"マネーフォワード","summary":"クラウド確定申告の個人向け料金プランを改定（年払税抜：ミニ10,800円・月1,680円／パーソナル22,560円・月2,880円／プラス38,160円・年払のみ）。"},{"date":"2026-12-10","vendor":"3社共通（一次確定）","summary":"freee・マネーフォワード・やよいの青色申告 オンラインの公式料金ページ・初年度キャンペーン（弥生セルフ/ベーシック0円・トータル半額）・全プランCSV取込可否を一次確認完了。"}]}};
+  const DATA = PAYLOAD.data;
+  const PLANS = DATA.plans || [];
+  const VENDORS = DATA.vendors || {};
+  const TAX = Number(DATA.taxRatePercent || 10);
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(u) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function yen(n) {
+    return "¥" + Math.round(Number(n || 0)).toLocaleString("en-US");
+  }
+
+  function toTaxInc(ex) {
+    return Math.round(Number(ex || 0) * (1 + TAX / 100));
+  }
+
+  function calcPlan(plan, opts) {
+    const years = Math.max(1, Math.min(5, Math.round(Number(opts.years || 3))));
+    const useMonthly = opts.billingCycle === "monthly" && typeof plan.monthlyExTaxJpy === "number";
+    const recurringEx = useMonthly ? plan.monthlyExTaxJpy * 12 : plan.annualExTaxJpy;
+    let firstEx = recurringEx;
+    let promoApplied = false;
+    if (opts.applyPromo && !useMonthly && typeof plan.firstYearPromoAnnualExTaxJpy === "number") {
+      firstEx = plan.firstYearPromoAnnualExTaxJpy;
+      promoApplied = true;
+    }
+    const firstInc = toTaxInc(firstEx);
+    const recInc = toTaxInc(recurringEx);
+    const totalInc = firstInc + recInc * Math.max(0, years - 1);
+    return {
+      plan,
+      years,
+      billingApplied: useMonthly ? "月払い" : "年払い",
+      monthlyFallback: opts.billingCycle === "monthly" && !useMonthly,
+      promoApplied,
+      firstInc,
+      recInc,
+      totalInc,
+      avgMonthInc: Math.round(totalInc / (years * 12)),
+      eligible: !opts.requiresInvoice || Boolean(plan.supportsInvoiceAndConsumptionTax)
+    };
+  }
+
+  function render() {
+    const requiresInvoice = document.getElementById("selTaxMode").value === "taxable";
+    const years = Number(document.getElementById("selYears").value || 3);
+    const billingCycle = document.getElementById("selBilling").value;
+    const applyPromo = document.getElementById("chkPromo").checked;
+    const onlyEligible = document.getElementById("chkEligibleOnly").checked;
+    const toolPrice = Number(document.getElementById("selTool").value || 3480);
+
+    const list = PLANS.filter(function(p) {
+      return !(requiresInvoice && onlyEligible && !p.supportsInvoiceAndConsumptionTax);
+    });
+
+    const rows = list.map(function(p) {
+      return calcPlan(p, { years, billingCycle, applyPromo, requiresInvoice });
+    }).sort(function(a, b) {
+      if (a.eligible !== b.eligible) return a.eligible ? -1 : 1;
+      return a.totalInc - b.totalInc || a.plan.id.localeCompare(b.plan.id);
+    });
+
+    const bestEligible = rows.find(function(r) { return r.eligible; });
+    const baseTotal = bestEligible ? bestEligible.totalInc : 0;
+
+    document.getElementById("summaryLine").textContent =
+      (requiresInvoice ? "【課税事業者・インボイス登録済】" : "【免税事業者・インボイス未登録】") +
+      " " + years + "年間トータル税込比較（消費税10%換算・マネーフォワード2026年12月改定反映）";
+
+    document.getElementById("planBody").innerHTML = rows.map(function(r, i) {
+      const p = r.plan;
+      const v = VENDORS[p.vendorId] || {};
+      const src = safeUrl(v.sourceUrl);
+      const srcHtml = src
+        ? '<a href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">公式確認</a>'
+        : '<span class="badge-warn">確認中</span>';
+      const invBadge = p.supportsInvoiceAndConsumptionTax
+        ? '<span class="badge-ok">インボイス対応</span>'
+        : (requiresInvoice ? '<span class="badge-danger">消費税・インボイス非対応</span>' : '<span class="badge-muted">免税向け</span>');
+      const csvBadge = p.csvImportSupported === "YES"
+        ? '<span class="badge-ok">CSV取込可</span>'
+        : (p.csvImportSupported === "NO" ? '<span class="badge-danger">CSV不可</span>' : '<span class="badge-warn">確認中</span>');
+      const diffTxt = !r.eligible ? "要件外" : (r.totalInc === baseTotal ? "最安" : "+" + yen(r.totalInc - baseTotal));
+      const promoNote = r.promoApplied ? ' <span class="badge-ok">初年度割適用</span>' : "";
+      const fallbackNote = r.monthlyFallback ? '<div class="sub">※年払い専用プラン</div>' : "";
+      return '<tr class="' + (r.eligible ? "" : "row-ineligible") + '">' +
+        '<td class="num"><strong>#' + (i + 1) + "</strong></td>" +
+        "<td><strong>" + esc(p.vendorName) + " " + esc(p.planName) + "</strong>" + promoNote +
+        '<div class="sub">' + esc(p.supportLevel) + " ／ " + esc(p.limitsNote) + "</div></td>" +
+        "<td>" + invBadge + "<br>" + csvBadge + "</td>" +
+        '<td class="num">' + yen(r.firstInc) + fallbackNote + "</td>" +
+        '<td class="num">' + yen(r.recInc) + '/年<div class="sub">税抜 ' + yen(p.annualExTaxJpy) + "</div></td>" +
+        '<td class="num total"><strong>' + yen(r.totalInc) + '</strong><div class="sub">月換算 ' + yen(r.avgMonthInc) + "</div></td>" +
+        '<td class="num muted">' + esc(diffTxt) + "</td>" +
+        "<td>" + srcHtml + "</td>" +
+        "</tr>";
+    }).join("");
+
+    // Hybrid combo comparison card
+    const comboBox = document.getElementById("comboVerdict");
+    const eligibles = rows.filter(function(r) { return r.eligible; });
+    if (eligibles.length > 0 && comboBox) {
+      const top = eligibles[0];
+      const mf = eligibles.find(function(r) { return r.plan.vendorId === "moneyforward"; });
+      const fr = eligibles.find(function(r) { return r.plan.vendorId === "freee"; });
+      const comboCost = top.totalInc + toolPrice;
+      const lines = [
+        "最安適合プラン（" + top.plan.vendorName + " " + top.plan.planName + "：" + yen(top.totalInc) + "）＋ 買い切りローカルCSVツール（" + yen(toolPrice) + "）＝ <strong>" + years + "年間合計 " + yen(comboCost) + "</strong>"
+      ];
+      if (mf && mf.plan.id !== top.plan.id) {
+        const diffMf = mf.totalInc - comboCost;
+        lines.push("・vs " + mf.plan.vendorName + " " + mf.plan.planName + " 単体（" + yen(mf.totalInc) + "）：" + (diffMf >= 0 ? "<strong>" + yen(diffMf) + " 節約</strong>" : yen(Math.abs(diffMf)) + " 増"));
+      }
+      if (fr && fr.plan.id !== top.plan.id) {
+        const diffFr = fr.totalInc - comboCost;
+        lines.push("・vs " + fr.plan.vendorName + " " + fr.plan.planName + " 単体（" + yen(fr.totalInc) + "）：" + (diffFr >= 0 ? "<strong>" + yen(diffFr) + " 節約</strong>" : yen(Math.abs(diffFr)) + " 増"));
+      }
+      comboBox.innerHTML = lines.join("<br>");
+    }
+  }
+
+  function renderLogs() {
+    document.getElementById("logBody").innerHTML = (DATA.changeLog || []).map(function(c) {
+      return "<tr><td>" + esc(c.date) + "</td><td><strong>" + esc(c.vendor) + "</strong></td><td>" + esc(c.summary) + "</td></tr>";
+    }).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    ["selTaxMode", "selYears", "selBilling", "chkPromo", "chkEligibleOnly", "selTool"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", render);
+    });
+    render();
+    renderLogs();
+  });
+})();
+</script>
+</body>
+</html>
