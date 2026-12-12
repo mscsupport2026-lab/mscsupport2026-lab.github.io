@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>【2026年12月最新】国内電子契約4社「3年累計＆1通従量課金」コスト比較シミュレーター</title>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#1d4ed8; --ok:#047857; --danger:#b91c1c; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:1140px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:22px 24px; border-radius:14px; margin-bottom:14px; }
+  header h1 { margin:0 0 6px; font-size:1.08rem; line-height:1.35; letter-spacing:-0.015em; }
+  header p { margin:0; font-size:0.87rem; opacity:0.92; }
+  .banner-ok { background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; padding:10px 14px; border-radius:10px; margin-bottom:12px; font-size:0.86rem; }
+  .alert-note { background:#fffbeb; border-left:4px solid var(--warn); color:#78350f; padding:10px 14px; border-radius:8px; margin-bottom:14px; font-size:0.85rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:10px; }
+  .controls label { display:block; font-size:0.78rem; color:var(--muted); font-weight:700; margin-bottom:4px; }
+  .controls input, .controls select { width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.92rem; background:#fff; }
+  .toggles { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:10px; font-size:0.84rem; font-weight:600; }
+  .summary { font-size:0.92rem; font-weight:800; color:var(--brand); margin:8px 0 12px; }
+  table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+  th, td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
+  td:last-child { white-space:nowrap; }
+  th { background:#f1f5f9; font-size:0.77rem; color:#334155; white-space:nowrap; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .total { color:var(--brand); }
+  .muted { color:var(--muted); }
+  .sub { font-size:0.74rem; color:var(--muted); margin-top:2px; }
+  .row-dim { opacity:0.6; background:#fafafa; }
+  .badge-ok { display:inline-block; background:#dcfce7; color:#166534; font-size:0.71rem; padding:1px 7px; border-radius:999px; font-weight:700; }
+  .badge-danger { display:inline-block; background:#fee2e2; color:#991b1b; font-size:0.71rem; padding:1px 7px; border-radius:999px; font-weight:700; }
+  .badge-warn { display:inline-block; background:#fef3c7; color:#92400e; font-size:0.71rem; padding:1px 7px; border-radius:999px; font-weight:700; }
+  .badge-info { display:inline-block; background:#e0f2fe; color:#075985; font-size:0.71rem; padding:1px 7px; border-radius:999px; font-weight:700; }
+  .callout { background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:10px; padding:12px 14px; margin-top:14px; font-size:0.86rem; line-height:1.65; }
+  .cta-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:14px 16px; margin-top:14px; }
+  .cta-links { display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; }
+  .cta-links a { color:var(--brand); font-weight:700; text-decoration:none; font-size:0.85rem; }
+  .cta-links a:hover { text-decoration:underline; }
+  footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); font-size:0.78rem; color:var(--muted); }
+  footer a { color:var(--brand); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>【2026年12月最新】国内電子契約4社「3年累計＆1通従量課金」コスト比較シミュレーター</h1>
+    <p>クラウドサイン・GMOサイン・freeeサイン・マネーフォワード クラウド契約の「月額固定費＋1通あたり送信従量課金＋年600通無料枠」を1〜5年累計で一括試算。</p>
+  </header>
+  <div class="banner-ok">✅ <strong>2026年12月12日 公式料金ページ一次検証済み</strong>（国内主要4社7プラン ／ 外部通信ゼロ CSP 適用）</div>
+  <div class="alert-note">⚠️ <strong>見落としやすい3つの注意点：</strong>① GMOサインは「契約印（100円/通）」と「実印（300円/通）」で従量コストが3倍変わります。② freeeサイン スターターは年600通の無料枠込みのため、<strong>月12通以上（実印なら月4通以上）でGMOサイン ライトと総額が逆転</strong>します。③ マネーフォワード クラウド契約（月900円〜／2,480円〜・送信0円）は基本プラン連携前提のため、下のチェックで「単独3社のみ比較」にもワンクリック切替できます。</div>
+
+  <div class="card">
+    <div class="controls">
+      <div>
+        <label for="inpDocs">月間送信数（通／月）</label>
+        <input id="inpDocs" type="number" min="1" max="500" step="1" value="15">
+      </div>
+      <div>
+        <label for="selYears">比較期間（累計年数）</label>
+        <select id="selYears">
+          <option value="1">1年累計</option>
+          <option value="2">2年累計</option>
+          <option value="3" selected>3年累計（標準比較）</option>
+          <option value="5">5年累計</option>
+        </select>
+      </div>
+      <div>
+        <label for="selBilling">契約サイクル（freee 等）</label>
+        <select id="selBilling">
+          <option value="annual" selected>年払い（割安・標準比較）</option>
+          <option value="monthly">月払い（短期利用）</option>
+        </select>
+      </div>
+      <div>
+        <label for="selGmoSeal">GMOサイン 署名タイプ</label>
+        <select id="selGmoSeal">
+          <option value="standard" selected>契約印（100円税抜/通）</option>
+          <option value="official">実印（300円税抜/通）</option>
+        </select>
+      </div>
+    </div>
+    <div class="toggles">
+      <label><input id="chkTax" type="checkbox" checked> 消費税10%を加算して税込表示（保守的試算）</label>
+      <label><input id="chkSuite" type="checkbox" checked> マネーフォワード クラウド契約（基本プラン連携・送信0円）を含める</label>
+    </div>
+    <div id="summaryLine" class="summary"></div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">順位</th>
+            <th>サービス・プラン</th>
+            <th class="num">月額固定費</th>
+            <th class="num">送信従量・無料枠</th>
+            <th class="num">年間総額</th>
+            <th class="num">期間累計</th>
+            <th class="num">最安との差</th>
+            <th>公式出典</th>
+          </tr>
+        </thead>
+        <tbody id="esignBody"></tbody>
+      </table>
+    </div>
+    <div id="breakEvenCallout" class="callout"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 10px;font-size:1.03rem;">📈 月間送信数別「最安プラン」早見マップ（単独3社 vs MF連携込み）</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">月間送信数</th>
+            <th>単独3社での最安（クラウドサイン／GMO／freee）</th>
+            <th>MF基本プラン連携込み最安</th>
+            <th class="num">クラウドサイン Light 比較</th>
+          </tr>
+        </thead>
+        <tbody id="tierBody"></tbody>
+      </table>
+    </div>
+    <div class="cta-box">
+      <strong>🔍 署名送信「前」の Word（.docx）↔ PDF 契約書チェックも外部送信ゼロで完結：</strong>
+      <div class="cta-links">
+        <a href="https://mscsupport2026-lab.github.io/sabun-local-demo/" target="_blank" rel="noopener noreferrer">▶ 差分ローカル 無料デモ（Word .docx ↔ PDF 契約書差分チェッカー）</a>
+        <a href="https://mg-ventures.booth.pm/items/9258937" target="_blank" rel="noopener noreferrer">▶ 差分ローカル Pro（BOOTH 買い切り ¥3,980・監査HTML/CSV出力）</a>
+        <a href="https://mg-ventures.booth.pm/items/9258868" target="_blank" rel="noopener noreferrer">▶ 差分ローカル Lite 無料HTML版（¥0）</a>
+        <a href="https://zenn.dev/mg_ventures/articles/4853760c4f2352" target="_blank" rel="noopener noreferrer">▶ 技術解説：純JSでWord(.docx)↔PDFを外部送信ゼロ比較する実装（Zenn）</a>
+        <a href="https://mscsupport2026-lab.github.io/esign-cost-watch/" target="_blank" rel="noopener noreferrer">▶ 海外電子契約4社版（DocuSign / Dropbox Sign / PandaDoc / SignWell）</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 10px;font-size:1.03rem;">一次実測・料金改定確認ログ</h2>
+    <table>
+      <thead><tr><th>確認日</th><th>サービス</th><th>公式料金ページ確認内容</th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div>※本ページは2026年12月12日時点の各社公式料金ページ記載値に基づく参考試算です（無料プランの上限は月間送信数のみ反映。オプション機能・実印証明書発行費・freeeサイン2026年10月改定詳細およびマネーフォワード個人2026年12月/法人2027年6月改定の詳細は契約前に必ず各社公式サイトをご確認ください）。本ツールはコスト試算の参考情報であり、法的助言を行うものではありません。</div>
+    <div style="margin-top:6px;">
+      MG Ventures：<a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer">無料ローカルツール館（全12ツール）</a> ／
+      <a href="https://mg-ventures.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH ショップ</a> ／
+      <a href="https://mscsupport2026-lab.github.io/accounting-cost-watch/" target="_blank" rel="noopener noreferrer">会計ソフト3社3年コスト比較</a>
+    </div>
+  </footer>
+</div>
+<script>
+(function() {
+  "use strict";
+  const PAYLOAD = {"version":"1.0.0","data":{"edition":"2026年12月版（2026-12-12 公式料金ページ一次検証済）","verifiedAt":"2026-12-12","vendors":{"cloudsign":{"name":"クラウドサイン","sourceUrl":"https://www.cloudsign.jp/price/"},"gmosign":{"name":"電子印鑑GMOサイン","sourceUrl":"https://www.gmosign.com/price/"},"freeesign":{"name":"freeeサイン","sourceUrl":"https://www.freee.co.jp/sign/pricing/"},"mfcontract":{"name":"マネーフォワード クラウド契約","sourceUrl":"https://biz.moneyforward.com/contract/price/"}},"plans":[{"id":"cloudsign_free","vendorId":"cloudsign","vendorName":"クラウドサイン","planName":"Free","isFreeTier":true,"requiresSuite":false,"monthlyFeeAnnualExTaxJpy":0,"monthlyFeeMonthlyExTaxJpy":0,"perDocExTaxJpy":0,"perDocOfficialSealExTaxJpy":0,"includedDocsPerYear":24,"monthlyHardCap":2,"hasRateUpdateNotice":false,"note":"月2通まで無料（超過送信不可・お試し/ごく少量の契約向け）"},{"id":"gmosign_free","vendorId":"gmosign","vendorName":"GMOサイン","planName":"お試しフリー","isFreeTier":true,"requiresSuite":false,"monthlyFeeAnnualExTaxJpy":0,"monthlyFeeMonthlyExTaxJpy":0,"perDocExTaxJpy":0,"perDocOfficialSealExTaxJpy":0,"includedDocsPerYear":60,"monthlyHardCap":5,"hasRateUpdateNotice":false,"note":"月5通まで無料（立会人型・超過送信不可）"},{"id":"mf_contract_personal","vendorId":"mfcontract","vendorName":"マネーフォワード クラウド契約","planName":"パーソナル（個人事業主）","isFreeTier":false,"requiresSuite":true,"monthlyFeeAnnualExTaxJpy":900,"monthlyFeeMonthlyExTaxJpy":900,"perDocExTaxJpy":0,"perDocOfficialSealExTaxJpy":0,"includedDocsPerYear":null,"monthlyHardCap":null,"hasRateUpdateNotice":true,"note":"月額900円〜税抜（確定申告パーソナルミニ等基本プラン連携・送信/保管0円上限なし・2026年12月一部改定告知あり）"},{"id":"mf_contract_corp","vendorId":"mfcontract","vendorName":"マネーフォワード クラウド契約","planName":"法人向けプラン","isFreeTier":false,"requiresSuite":true,"monthlyFeeAnnualExTaxJpy":2480,"monthlyFeeMonthlyExTaxJpy":2480,"perDocExTaxJpy":0,"perDocOfficialSealExTaxJpy":0,"includedDocsPerYear":null,"monthlyHardCap":null,"hasRateUpdateNotice":true,"note":"月額2,480円〜税抜（法人向け基本プラン連携・送信/保管0円上限なし・2027年6月一部改定予定告知あり）"},{"id":"gmosign_light","vendorId":"gmosign","vendorName":"GMOサイン","planName":"ライト","isFreeTier":false,"requiresSuite":false,"monthlyFeeAnnualExTaxJpy":8800,"monthlyFeeMonthlyExTaxJpy":8800,"perDocExTaxJpy":100,"perDocOfficialSealExTaxJpy":300,"includedDocsPerYear":0,"monthlyHardCap":null,"hasRateUpdateNotice":false,"note":"年払い月換算8,800円税抜（9,680円税込）＋契約印1通100円税抜／実印1通300円税抜（無料送信枠なし）"},{"id":"freeesign_starter","vendorId":"freeesign","vendorName":"freeeサイン","planName":"スターター","isFreeTier":false,"requiresSuite":false,"monthlyFeeAnnualExTaxJpy":9980,"monthlyFeeMonthlyExTaxJpy":12800,"perDocExTaxJpy":100,"perDocOfficialSealExTaxJpy":100,"includedDocsPerYear":600,"monthlyHardCap":null,"hasRateUpdateNotice":true,"note":"年払月換算9,980円／月払12,800円税抜・年600通無料送信枠込み（超過1通100円〜税抜・保管無制限・2026年10月改定案内あり）"},{"id":"cloudsign_light","vendorId":"cloudsign","vendorName":"クラウドサイン","planName":"Light","isFreeTier":false,"requiresSuite":false,"monthlyFeeAnnualExTaxJpy":11000,"monthlyFeeMonthlyExTaxJpy":11000,"perDocExTaxJpy":220,"perDocOfficialSealExTaxJpy":220,"includedDocsPerYear":0,"monthlyHardCap":null,"hasRateUpdateNotice":false,"note":"月額11,000円税抜（12,100円税込・年額145,200円税込）＋送信1通220円税抜（242円税込・無料送信枠なし）"}],"changeLog":[{"date":"2026-12-12","vendor":"クラウドサイン","summary":"公式料金ページ一次確認：Light 月額11,000円税抜（12,100円税込／年145,200円税込）＋送信1通220円税抜（242円税込）。Freeは月2通まで。"},{"date":"2026-12-12","vendor":"GMOサイン","summary":"公式料金ページ一次確認：ライト 年払い月換算8,800円税抜（9,680円税込）＋契約印1通100円税抜／実印1通300円税抜。お試しフリーは月5通まで。"},{"date":"2026-12-12","vendor":"freeeサイン","summary":"公式料金ページ一次確認：スターター 年払月換算9,980円／月払12,800円税抜、年600通無料送信枠込み（超過1通100円〜税抜・保管無制限）。トップに2026年10月料金改定のご案内あり。"},{"date":"2026-12-12","vendor":"マネーフォワード クラウド契約","summary":"公式料金ページ一次確認：パーソナル月額900円〜税抜／法人月額2,480円〜税抜（送信・保管とも0円上限なし）。個人2026年12月一部改定・法人2027年6月一部改定予定の告知あり。"}]}};
+  const DATA = PAYLOAD.data;
+  const PLANS = DATA.plans || [];
+  const VENDORS = DATA.vendors || {};
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(u) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function yen(n) {
+    const v = Math.round(Number(n || 0));
+    return (v < 0 ? "-¥" : "¥") + Math.abs(v).toLocaleString("en-US");
+  }
+
+  function calcPlan(plan, opts) {
+    const taxMul = opts.includeTax ? 1.1 : 1.0;
+    const capExceeded = typeof plan.monthlyHardCap === "number" && opts.monthlyDocs > plan.monthlyHardCap;
+    const baseFixedEx = opts.billing === "annual"
+      ? Number(plan.monthlyFeeAnnualExTaxJpy || 0)
+      : Number(plan.monthlyFeeMonthlyExTaxJpy || 0);
+    const perDocEx = opts.gmoSeal === "official" && typeof plan.perDocOfficialSealExTaxJpy === "number"
+      ? Number(plan.perDocOfficialSealExTaxJpy)
+      : Number(plan.perDocExTaxJpy || 0);
+
+    const annualDocs = opts.monthlyDocs * 12;
+    const freeAllowance = typeof plan.includedDocsPerYear === "number" ? plan.includedDocsPerYear : null;
+    const billableAnnual = (capExceeded || perDocEx === 0)
+      ? 0
+      : (freeAllowance !== null ? Math.max(0, annualDocs - freeAllowance) : annualDocs);
+
+    const annualFixedJpy = Math.round(baseFixedEx * 12 * taxMul);
+    const annualUsageJpy = Math.round(billableAnnual * perDocEx * taxMul);
+    const annualTotalJpy = Math.round((baseFixedEx * 12 + billableAnnual * perDocEx) * taxMul);
+    const totalJpy = annualTotalJpy * opts.years;
+
+    return {
+      plan,
+      capExceeded,
+      eligible: !capExceeded,
+      monthlyFixedJpy: Math.round(baseFixedEx * taxMul),
+      perDocDisplayJpy: Math.round(perDocEx * taxMul),
+      annualFixedJpy,
+      annualUsageJpy,
+      annualTotalJpy,
+      monthlyAvgJpy: Math.round(annualTotalJpy / 12),
+      totalJpy,
+      billableAnnual
+    };
+  }
+
+  function rank(opts) {
+    const rows = PLANS
+      .filter(function(p) { return opts.includeSuite || !p.requiresSuite; })
+      .map(function(p) { return calcPlan(p, opts); })
+      .sort(function(a, b) {
+        if (a.eligible !== b.eligible) return a.eligible ? -1 : 1;
+        return a.totalJpy - b.totalJpy || a.plan.id.localeCompare(b.plan.id);
+      });
+    const best = rows.find(function(r) { return r.eligible; }) || null;
+    return { rows, best };
+  }
+
+  function render() {
+    const monthlyDocs = Math.max(1, Math.min(500, Math.round(Number(document.getElementById("inpDocs").value || 15))));
+    const years = Math.max(1, Math.min(5, Math.round(Number(document.getElementById("selYears").value || 3))));
+    const billing = document.getElementById("selBilling").value;
+    const gmoSeal = document.getElementById("selGmoSeal").value;
+    const includeTax = document.getElementById("chkTax").checked;
+    const includeSuite = document.getElementById("chkSuite").checked;
+
+    const opts = { monthlyDocs, years, billing, gmoSeal, includeTax, includeSuite };
+    const { rows, best } = rank(opts);
+    const bestTotal = best ? best.totalJpy : 0;
+    const taxLabel = includeTax ? "税込10%" : "税抜";
+
+    document.getElementById("summaryLine").textContent =
+      "月 " + monthlyDocs + "通（年 " + (monthlyDocs * 12) + "通・" + years + "年計 " + (monthlyDocs * 12 * years) + "通）× " +
+      (billing === "annual" ? "年払い基準" : "月払い基準") + "・" +
+      (gmoSeal === "official" ? "GMO実印300円" : "GMO契約印100円") + "・" + taxLabel + " 比較結果";
+
+    document.getElementById("esignBody").innerHTML = rows.map(function(r, idx) {
+      const p = r.plan;
+      const v = VENDORS[p.vendorId] || {};
+      const src = safeUrl(v.sourceUrl);
+      const srcHtml = src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">公式確認</a>' : "—";
+
+      const badges = [];
+      if (p.requiresSuite) badges.push('<span class="badge-info">基本プラン連携</span>');
+      if (p.hasRateUpdateNotice) badges.push('<span class="badge-warn">改定告知あり</span>');
+      if (r.capExceeded) badges.push('<span class="badge-danger">月' + p.monthlyHardCap + "通上限超過</span>");
+
+      const perDocCell = r.capExceeded
+        ? '<span class="muted">送信上限超過</span>'
+        : (p.includedDocsPerYear && p.includedDocsPerYear > 0 && !p.isFreeTier
+            ? "年" + p.includedDocsPerYear + "通無料<div class=\"sub\">超過 " + yen(r.perDocDisplayJpy) + "/通</div>"
+            : (r.perDocDisplayJpy === 0 ? "¥0（無料/上限なし）" : yen(r.perDocDisplayJpy) + " / 通"));
+
+      let diffCell = "";
+      if (r.capExceeded) {
+        diffCell = '<span class="badge-danger">対象外</span>';
+      } else if (best && r.plan.id === best.plan.id) {
+        diffCell = '<span class="badge-ok">最安1位</span>';
+      } else {
+        diffCell = '<div class="muted">+' + yen(r.totalJpy - bestTotal) + "</div>" +
+          '<div class="sub">年 +' + yen((r.totalJpy - bestTotal) / years) + "</div>";
+      }
+
+      return '<tr class="' + (r.capExceeded ? "row-dim" : "") + '">' +
+        '<td class="num"><strong>#' + (idx + 1) + "</strong></td>" +
+        "<td><strong>" + esc(p.vendorName) + " " + esc(p.planName) + "</strong> " + badges.join(" ") +
+        '<div class="sub">' + esc(p.note) + "</div></td>" +
+        '<td class="num">' + yen(r.monthlyFixedJpy) + '<div class="sub">年 ' + yen(r.annualFixedJpy) + "</div></td>" +
+        '<td class="num">' + perDocCell + '<div class="sub">年間従量 ' + yen(r.annualUsageJpy) + "</div></td>" +
+        '<td class="num">' + (r.capExceeded ? "—" : yen(r.annualTotalJpy) + '<div class="sub">月平均 ' + yen(r.monthlyAvgJpy) + "</div>") + "</td>" +
+        '<td class="num total"><strong>' + (r.capExceeded ? "上限超過" : yen(r.totalJpy)) + "</strong></td>" +
+        '<td class="num">' + diffCell + "</td>" +
+        "<td>" + srcHtml + "</td>" +
+        "</tr>";
+    }).join("");
+
+    // Render Volume Tier Map
+    const tiers = [2, 5, 10, 15, 30, 50, 100];
+    document.getElementById("tierBody").innerHTML = tiers.map(function(docs) {
+      const allR = rank({ monthlyDocs: docs, years, billing, gmoSeal, includeTax, includeSuite: true });
+      const stdR = rank({ monthlyDocs: docs, years, billing, gmoSeal, includeTax, includeSuite: false });
+      const cloud = stdR.rows.find(function(x) { return x.plan.id === "cloudsign_light"; });
+      const bAll = allR.best;
+      const bStd = stdR.best;
+      const saveVsCloud = bStd && cloud ? cloud.totalJpy - bStd.totalJpy : 0;
+      return "<tr>" +
+        '<td class="num"><strong>月 ' + docs + '通</strong><div class="sub">(年' + (docs * 12) + "通)</div></td>" +
+        '<td><span class="badge-ok">' + esc(bStd.plan.vendorName + " " + bStd.plan.planName) + '</span><div class="sub">' + years + "年計 " + yen(bStd.totalJpy) + "</div></td>" +
+        "<td>" + esc(bAll.plan.vendorName + " " + bAll.plan.planName) + '<div class="sub">' + years + "年計 " + yen(bAll.totalJpy) + "</div></td>" +
+        '<td class="num">' + (cloud ? yen(cloud.totalJpy) : "—") + '<div class="sub">単独最安比 -' + yen(saveVsCloud) + "</div></td>" +
+        "</tr>";
+    }).join("");
+
+    // Render GMO vs freee & Sabun Local Callout
+    const stdNow = rank({ monthlyDocs, years, billing, gmoSeal, includeTax, includeSuite: false });
+    const gmo = stdNow.rows.find(function(x) { return x.plan.id === "gmosign_light"; });
+    const freee = stdNow.rows.find(function(x) { return x.plan.id === "freeesign_starter"; });
+    const cloud = stdNow.rows.find(function(x) { return x.plan.id === "cloudsign_light"; });
+    const bStd = stdNow.best;
+    const callout = document.getElementById("breakEvenCallout");
+    if (gmo && freee && cloud && bStd && callout) {
+      const gmoMinusFreee = gmo.totalJpy - freee.totalJpy;
+      const winnerPair = gmoMinusFreee > 0
+        ? "freeeサイン スターターの方が " + years + "年で " + yen(gmoMinusFreee) + " 安い"
+        : (gmoMinusFreee < 0
+            ? "GMOサイン ライトの方が " + years + "年で " + yen(Math.abs(gmoMinusFreee)) + " 安い"
+            : "GMOサインとfreeeサインは同額");
+      const sabunSave = cloud.totalJpy - (bStd.totalJpy + 3980);
+      callout.innerHTML =
+        "<strong>📊 GMOサイン vs freeeサイン 損益分岐（現在の月" + monthlyDocs + "通・" + years + "年累計）：</strong>" +
+        " <strong>" + esc(winnerPair) + "</strong> 結果です。" +
+        "（年払い・GMO契約印100円基準では月11通まで GMOサイン、<strong>月12通以上になると年600通無料枠のある freeeサイン が逆転</strong>します。）<br>" +
+        "<strong>🛡️ 送信前レビュー併用試算：</strong> 単独最安の <strong>" + esc(bStd.plan.vendorName + " " + bStd.plan.planName) + "</strong>（" + yen(bStd.totalJpy) + "）に、買い切りのオフライン契約書差分チェッカー <strong>差分ローカル Pro（¥3,980・月額0円）</strong> を組み合わせても " + years + "年計 <strong>" + yen(bStd.totalJpy + 3980) + "</strong>（クラウドサイン Light 単独比 <strong>" + yen(sabunSave) + " 節約</strong>）。";
+    }
+  }
+
+  function renderLogs() {
+    document.getElementById("logBody").innerHTML = (DATA.changeLog || []).map(function(c) {
+      return "<tr><td>" + esc(c.date) + "</td><td><strong>" + esc(c.vendor) + "</strong></td><td>" + esc(c.summary) + "</td></tr>";
+    }).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    ["inpDocs", "selYears", "selBilling", "selGmoSeal", "chkTax", "chkSuite"].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      }
+    });
+    render();
+    renderLogs();
+  });
+})();
+</script>
+</body>
+</html>
