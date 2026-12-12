@@ -20,6 +20,7 @@ Privacy-first, single-file HTML utilities (`Content-Security-Policy: connect-src
 | Global (EN) | **Global Creator & MoR Fee Watch DB — Lemon Squeezy Sunset Edition** | [Try Demo](https://mscsupport2026-lab.github.io/fee-watch-en/) | [Get Pro on Gumroad ($19)](https://mscassist.gumroad.com/l/global-fee-watch-pro) |
 | Global (EN) | **Freelancer Bookkeeping 3-Year True Cost Watch (US)** | [Try Demo](https://mscsupport2026-lab.github.io/bookkeeping-cost-watch/) | [Pair w/ CreatorCSV Pro ($29)](https://mscassist.gumroad.com/l/ubtuhq) |
 | Global (EN) | **E-Signature 3-Year Cost & Envelope Trap Watch (DocuSign / Dropbox Sign / PandaDoc / SignWell)** | [Try Demo](https://mscsupport2026-lab.github.io/esign-cost-watch/) | [Pair w/ DiffLocal Pro ($29 PHLAUNCH)](https://mscassist.gumroad.com/l/difflocal-pro?code=PHLAUNCH) |
+| Global (EN) | **PDF & Contract Comparison 3-Year Cost Watch (Adobe Pro / Draftable / Foxit / Nitro)** | [Try Demo](https://mscsupport2026-lab.github.io/pdf-compare-cost-watch/) | [Diff-Only: DiffLocal Pro ($29 PHLAUNCH)](https://mscassist.gumroad.com/l/difflocal-pro?code=PHLAUNCH) |
 
 ## Official Channels
 - **BOOTH (JP):** https://mg-ventures.booth.pm/
