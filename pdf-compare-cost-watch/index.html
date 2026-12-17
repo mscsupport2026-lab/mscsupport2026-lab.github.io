@@ -23,7 +23,7 @@
   .summary { font-size:0.92rem; font-weight:800; color:var(--brand); margin:8px 0 12px; }
   table { width:100%; border-collapse:collapse; font-size:0.84rem; }
   th, td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
-  td:last-child { white-space:nowrap; }
+  div[style*="overflow-x"] td:last-child { white-space:nowrap; } td:first-child { white-space:nowrap; } td { overflow-wrap:break-word; }
   th { background:#f1f5f9; font-size:0.76rem; color:#334155; white-space:nowrap; }
   .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .total { color:var(--brand); }
@@ -42,6 +42,28 @@
   code { background:#e2e8f0; padding:1px 5px; border-radius:4px; font-size:0.82rem; }
   footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); font-size:0.78rem; color:var(--muted); }
   footer a { color:var(--brand); text-decoration:none; }
+
+    /* === A4 Print Optimization (MG Ventures Standard) === */
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-shadow: none !important; }
+      html, body { background: #ffffff !important; color: #0f172a !important; font-size: 9pt !important; margin: 0 !important; padding: 0 !important; }
+      div, section, main, article { overflow: visible !important; max-height: none !important; }
+      .wrap, .container, main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      button, .btn, .btn-primary, .btn-secondary, .drop-zone, .dropzone, .upload-zone, .tabs, .tab-bar, .filter-bar, .actions, .cta-box, .upsell, .promo-banner, .no-print, input[type="file"] { display: none !important; }
+      header, .hero { padding: 10px 14px !important; margin-bottom: 10px !important; border-radius: 6px !important; }
+      h1, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+      .kpi, .stat, tr, .combo-box, .bench-box, .cancel-box { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .card, .panel { break-inside: auto !important; page-break-inside: auto !important; }
+      table { width: 100% !important; max-width: 100% !important; border-collapse: collapse !important; font-size: 8pt !important; }
+      thead { display: table-header-group !important; }
+      th, td { padding: 4px 5px !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+      .cta-primary-row, .cta-links { display: none !important; }
+      td:last-child { white-space: normal !important; }
+      div[style*="overflow-x"] td:last-child { white-space: nowrap !important; }
+      td:first-child { white-space: nowrap !important; }
+      .cta-box, .cta-links, .cta-primary-row { display: none !important; }
+    }
 </style>
 </head>
 <body>
@@ -104,7 +126,7 @@
       <strong>🔍 Need ONLY Offline Word (.docx) ↔ PDF Contract Comparison (Zero Cloud Uploads, One-Time Purchase)?</strong>
       <div class="cta-links">
         <a href="https://mscsupport2026-lab.github.io/difflocal-demo/" target="_blank" rel="noopener noreferrer">▶ Try DiffLocal 1-Click Free Demo (CSP connect-src 'none')</a>
-        <a href="https://mscassist.gumroad.com/l/difflocal-pro?code=PHLAUNCH" target="_blank" rel="noopener noreferrer">▶ DiffLocal Pro — $29 Launch Offer ($10 Off w/ PHLAUNCH, One-Time)</a>
+        <a href="https://mscassist.gumroad.com/l/difflocal-pro" target="_blank" rel="noopener noreferrer">▶ DiffLocal Pro — $19 Early-Bird (51% Off $39, One-Time)</a>
         <a href="https://mscassist.gumroad.com/l/difflocal-lite" target="_blank" rel="noopener noreferrer">▶ DiffLocal Free Offline Lite ($0+)</a>
         <a href="https://mscsupport2026-lab.github.io/esign-cost-watch/" target="_blank" rel="noopener noreferrer">▶ Pair With: E-Signature 4-Vendor 3-Year Cost Watch (DocuSign / Dropbox Sign / PandaDoc / SignWell)</a>
       </div>
@@ -247,13 +269,13 @@
     const adobeMo = allRows.find(function(x) { return x.plan.id === "adobe_pro_monthly"; });
     const draftBasic = allRows.find(function(x) { return x.plan.id === "draftable_compare"; });
     const draftLegal = allRows.find(function(x) { return x.plan.id === "draftable_legal"; });
-    const dlLaunch = 29 * seats;
+    const dlLaunch = 19 * seats;
     const dlReg = 39 * seats;
 
     document.getElementById("honestBenchmark").innerHTML =
       "<strong>⚖️ Honest Trade-Off Benchmark — What if you ONLY need offline Word (.docx) ↔ PDF contract diff (no full PDF editing or scan OCR)?</strong><br>" +
       "If you need full PDF page editing, e-signing, or scanned-image OCR, buy a full suite above (Foxit One-Time " + usd(209.99 * seats) + " avoids recurring billing). " +
-      "If you only compare confidential contracts/NDAs, a lightweight single-file tool like <strong>DiffLocal Pro</strong> (" + usd(dlReg) + " regular / <strong>" + usd(dlLaunch) + " w/ code PHLAUNCH</strong>, one-time forever, Win/Mac/Linux browser, CSP <code>connect-src 'none'</code>) saves over " + years + " yr" + (years === 1 ? "" : "s") + ": " +
+      "If you only compare confidential contracts/NDAs, a lightweight single-file tool like <strong>DiffLocal Pro</strong> (" + usd(dlReg) + " regular / <strong>" + usd(dlLaunch) + " Early-Bird (first 20 · 51% off)</strong>, one-time forever, Win/Mac/Linux browser, CSP <code>connect-src 'none'</code>) saves over " + years + " yr" + (years === 1 ? "" : "s") + ": " +
       "<strong>" + usd(draftBasic.totalUsd - dlLaunch) + "</strong> vs. Draftable Basic · " +
       "<strong>" + usd(adobeAnn.totalUsd - dlLaunch) + "</strong> vs. Adobe Pro Annual · " +
       "<strong>" + usd(draftLegal.totalUsd - dlLaunch) + "</strong> vs. Draftable Legal · " +
