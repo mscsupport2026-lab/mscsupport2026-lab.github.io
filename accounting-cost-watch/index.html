@@ -24,7 +24,7 @@
   .summary { font-size:0.92rem; font-weight:800; color:var(--brand); margin:8px 0 12px; }
   table { width:100%; border-collapse:collapse; font-size:0.86rem; }
   th, td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
-  td:last-child { white-space:nowrap; }
+  div[style*="overflow-x"] td:last-child { white-space:nowrap; } td:first-child { white-space:nowrap; } td { overflow-wrap:break-word; }
   th { background:#f1f5f9; font-size:0.78rem; color:#334155; white-space:nowrap; }
   .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .total { color:var(--ok); }
@@ -42,6 +42,28 @@
   .fair-note { font-size:0.8rem; color:#334155; margin-top:8px; }
   footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); font-size:0.78rem; color:var(--muted); }
   footer a { color:var(--brand); text-decoration:none; }
+
+    /* === A4 Print Optimization (MG Ventures Standard) === */
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-shadow: none !important; }
+      html, body { background: #ffffff !important; color: #0f172a !important; font-size: 9pt !important; margin: 0 !important; padding: 0 !important; }
+      div, section, main, article { overflow: visible !important; max-height: none !important; }
+      .wrap, .container, main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      button, .btn, .btn-primary, .btn-secondary, .drop-zone, .dropzone, .upload-zone, .tabs, .tab-bar, .filter-bar, .actions, .cta-box, .upsell, .promo-banner, .no-print, input[type="file"] { display: none !important; }
+      header, .hero { padding: 10px 14px !important; margin-bottom: 10px !important; border-radius: 6px !important; }
+      h1, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+      .kpi, .stat, tr, .combo-box, .bench-box, .cancel-box { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .card, .panel { break-inside: auto !important; page-break-inside: auto !important; }
+      table { width: 100% !important; max-width: 100% !important; border-collapse: collapse !important; font-size: 8pt !important; }
+      thead { display: table-header-group !important; }
+      th, td { padding: 4px 5px !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+      .cta-primary-row, .cta-links { display: none !important; }
+      td:last-child { white-space: normal !important; }
+      div[style*="overflow-x"] td:last-child { white-space: nowrap !important; }
+      td:first-child { white-space: nowrap !important; }
+      .cta-box, .cta-links, .cta-primary-row { display: none !important; }
+    }
 </style>
 </head>
 <body>
