@@ -54,6 +54,24 @@
   .cta-links a { color:var(--brand); font-weight:700; text-decoration:none; font-size:0.86rem; }
   footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); font-size:0.78rem; color:var(--muted); }
   footer a { color:var(--brand); text-decoration:none; }
+
+    /* === A4 Print Optimization (MG Ventures Standard) === */
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-shadow: none !important; }
+      html, body { background: #ffffff !important; color: #0f172a !important; font-size: 9pt !important; margin: 0 !important; padding: 0 !important; }
+      div, section, main, article { overflow: visible !important; max-height: none !important; }
+      .wrap, .container, main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      button, .btn, .btn-primary, .btn-secondary, .drop-zone, .dropzone, .upload-zone, .tabs, .tab-bar, .filter-bar, .actions, .cta-box, .upsell, .promo-banner, .no-print, input[type="file"] { display: none !important; }
+      header, .hero { padding: 10px 14px !important; margin-bottom: 10px !important; border-radius: 6px !important; }
+      h1, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+      .card, .panel, .kpi, .stat, tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+      table { width: 100% !important; max-width: 100% !important; border-collapse: collapse !important; font-size: 8pt !important; }
+      thead { display: table-header-group !important; }
+      th, td { padding: 4px 5px !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+      td:last-child { white-space: nowrap !important; }
+      td:first-child { white-space: nowrap !important; }
+    }
 </style>
 </head>
 <body>
