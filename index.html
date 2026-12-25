@@ -117,6 +117,73 @@
   }
   .channel-pill:hover { border-color: var(--cyan); color: var(--cyan); }
 
+  .bundle-showcase {
+    margin: 22px 0 8px;
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(37, 99, 235, 0.16) 100%);
+    border: 1.5px solid rgba(52, 211, 153, 0.55);
+  }
+  .bundle-showcase-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .bundle-showcase-head h2 {
+    margin: 0;
+    font-size: 1.12rem;
+    color: #fff;
+  }
+  .bundle-showcase-head span {
+    font-size: 0.8rem;
+    color: #a7f3d0;
+    font-weight: 700;
+  }
+  .bundle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .bundle-card {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .bundle-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.18);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+  }
+  .bundle-card h3 { margin: 0; font-size: 1.02rem; color: #fff; }
+  .bundle-card p { margin: 0; font-size: 0.82rem; color: #cbd5e1; line-height: 1.5; }
+  .bundle-price { font-size: 0.86rem; font-weight: 800; color: #6ee7b7; }
+  .bundle-cta {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background: #fbbf24;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 0.84rem;
+    padding: 9px 14px;
+    border-radius: 8px;
+  }
+  .bundle-cta:hover { background: #fcd34d; }
+
   footer {
     max-width: 1160px; margin: 0 auto; padding: 0 20px 42px; font-size: 0.76rem; color: var(--muted); text-align: center;
   }
@@ -150,6 +217,7 @@
 </div>
 
 <main>
+  <section id="bundleSection" class="bundle-showcase"></section>
   <div id="catalogSections"></div>
 
   <section class="channels" style="margin-bottom:20px;border:1px solid rgba(56,189,248,0.45);">
@@ -358,6 +426,76 @@
             { title: t.secJpTitle, items: jpItems },
             { title: t.secGlobalTitle, items: globalItems },
           ];
+
+    const bundleBox = document.getElementById("bundleSection");
+    if (bundleBox) {
+      const bundles =
+        lang === "en"
+          ? {
+              heading: "🎁 Save up to 58% with One-Time Offline Pro Bundles",
+              sub: "All tools v1.2 · Zero cloud uploads · $0/month forever",
+              cards: [
+                {
+                  badge: "3-TOOL CREATOR BUNDLE • 58% OFF",
+                  title: "2027 Solo Creator Tax & Contract Offline Bundle",
+                  desc: "CreatorCSV Pro v1.2 + DiffLocal Pro v1.2 + MaskLocal Pro EN (+ A4 IT Spec PDF). Replace $40–$80/mo SaaS with 3 offline HTML apps.",
+                  price: "Early-Bird $49 (Reg. $69 / Indiv. $117) · Studio 5-Seat $179",
+                  url: "https://mscassist.gumroad.com/l/creator-offline-bundle",
+                  cta: "Get 3-Tool Bundle ($49) on Gumroad →",
+                },
+                {
+                  badge: "LEGAL & INFOSEC SUITE • IT SPEC PDF INCLUDED",
+                  title: "Offline AI Privacy & Contract Audit Suite",
+                  desc: "MaskLocal Pro (0-byte PDF physical redaction & AI PII mask/restore) + DiffLocal Pro v1.2 (Word↔PDF contract diff & Audit HTML).",
+                  price: "Individual $39 · Team 5-Seat $179 · Org Unlimited $329",
+                  url: "https://mscassist.gumroad.com/l/privacy-contract-audit-suite",
+                  cta: "Get Privacy & Audit Suite ($39+) on Gumroad →",
+                },
+              ],
+            }
+          : {
+              heading: "🎁 まとめて最大74% OFF｜買い切り Pro バンドル2セット（月額0円）",
+              sub: "すべて v1.2 最新・外部送信0バイト（CSP物理遮断）",
+              cards: [
+                {
+                  badge: "確定申告 3点コンプリート・最大74% OFF",
+                  title: "2026年確定申告コンプリート 3点パック",
+                  desc: "クリ帳CSV Pro v1.2 ＋ 明細ローカル Pro v1.2 ＋ 差分ローカル Pro v1.2（売上CSV・銀行/カードPDF・契約書比較を一括完結）。",
+                  price: "先着10名 ¥2,980（通常 ¥5,980 / 単品通常合計 ¥11,440）",
+                  url: "https://mg-ventures.booth.pm/items/9507213",
+                  cta: "BOOTHで確定申告3点パック（¥2,980）を見る →",
+                },
+                {
+                  badge: "法人・士業セキュリティ・情シスA4仕様書PDF付",
+                  title: "AI匿名化＆契約書比較 オフライン2点セット",
+                  desc: "マスクローカル Pro（PDF物理黒塗り0B・ChatGPT仮名化/復元）＋ 差分ローカル Pro v1.2（Word↔PDF比較・監査HTML）。",
+                  price: "個人 ¥2,980 ／ 法人5席 ¥24,800 ／ 社内無制限 ¥39,800",
+                  url: "https://mg-ventures.booth.pm/items/9507246",
+                  cta: "BOOTHで法人・個人2点セットを見る →",
+                },
+              ],
+            };
+
+      bundleBox.innerHTML =
+        '<div class="bundle-showcase-head"><h2>' +
+        esc(bundles.heading) +
+        "</h2><span>" +
+        esc(bundles.sub) +
+        '</span></div><div class="bundle-grid">' +
+        bundles.cards
+          .map(
+            (b) =>
+              '<article class="bundle-card">' +
+              '  <span class="bundle-badge">' + esc(b.badge) + "</span>" +
+              "  <h3>" + esc(b.title) + "</h3>" +
+              "  <p>" + esc(b.desc) + "</p>" +
+              '  <div class="bundle-price">' + esc(b.price) + "</div>" +
+              '  <a class="bundle-cta" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.cta) + "</a>" +
+              "</article>"
+          )
+          .join("") +
+        "</div>";
+    }
 
     const container = document.getElementById("catalogSections");
     container.innerHTML = sections
